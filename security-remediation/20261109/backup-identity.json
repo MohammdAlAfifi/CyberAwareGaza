@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-11-09T20:21:28.116Z",
+  "productionLinkVerified": false,
+  "localVercelProject": false,
+  "vercelTokenPresent": false,
+  "configuredUrlsSameTarget": {
+    "sameDatabase": true,
+    "sameHost": true
+  },
+  "reason": "No deployment control-plane evidence linking production DATABASE_URL to configured target. Public HTTP headers cannot establish database identity. No data dump attempted until target is verified.",
+  "backupStatus": "BLOCKED",
+  "backupLocation": null,
+  "checksum": null,
+  "restoreResult": "NOT ATTEMPTED; no verified production backup"
+}

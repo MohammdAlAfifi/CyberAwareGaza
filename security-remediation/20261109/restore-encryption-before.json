@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-09T22:01:47.629Z",
+  "Files": 7949,
+  "Unencrypted": 1285,
+  "UnencryptedNonEmpty": 0,
+  "UnencryptedBytes": 0,
+  "backupArchivesAlwaysAesEncrypted": true,
+  "reason": "Blanket attribute check counted empty PostgreSQL placeholders. Populated files are checked separately; ACL remains restricted."
+}

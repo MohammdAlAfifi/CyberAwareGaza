@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-11-09T21:30:31.334Z",
+  "label": "default-production",
+  "build": "isolated production, webpack",
+  "method": "8 warmups + 30 sequential samples per route; same loopback cluster, dataset counts checked; 10 batches of 3 parallel reads; identical aggregate instrumentation. Local measurements only, no production latency guarantee.",
+  "dataset": {
+    "participants": 7,
+    "assessment_attempts": 6,
+    "responses": 24,
+    "assessment_feedback": 1,
+    "import_batches": 2,
+    "import_rows": 6
+  },
+  "results": [
+    {
+      "name": "landing",
+      "samples": 30,
+      "p50Ms": 17.779200000000174,
+      "p95Ms": 23.52189999999996,
+      "queries": 0,
+      "queriesPerRequest": 0,
+      "activeConnections": 2,
+      "peakConnections": 2
+    },
+    {
+      "name": "arabic",
+      "samples": 30,
+      "p50Ms": 16.60669999999982,
+      "p95Ms": 32.63160000000016,
+      "queries": 0,
+      "queriesPerRequest": 0,
+      "activeConnections": 2,
+      "peakConnections": 2
+    },
+    {
+      "name": "dashboard",
+      "samples": 30,
+      "p50Ms": 22.5341999999996,
+      "p95Ms": 26.469700000000103,
+      "queries": 120,
+      "queriesPerRequest": 4,
+      "activeConnections": 2,
+      "peakConnections": 2
+    },
+    {
+      "name": "results",
+      "samples": 30,
+      "p50Ms": 29.799699999999575,
+      "p95Ms": 35.33650000000034,
+      "queries": 120,
+      "queriesPerRequest": 4,
+      "activeConnections": 2,
+      "peakConnections": 2
+    },
+    {
+      "name": "analytics",
+      "samples": 30,
+      "p50Ms": 33.83590000000004,
+      "p95Ms": 38.69340000000011,
+      "queries": 240,
+      "queriesPerRequest": 8,
+      "activeConnections": 2,
+      "peakConnections": 2
+    },
+    {
+      "name": "feedback-analytics",
+      "samples": 30,
+      "p50Ms": 15.08509999999933,
+      "p95Ms": 17.196399999999812,
+      "queries": 210,
+      "queriesPerRequest": 7,
+      "activeConnections": 2,
+      "peakConnections": 2
+    },
+    {
+      "name": "csv-export",
+      "samples": 30,
+      "p50Ms": 6.108799999999974,
+      "p95Ms": 8.175300000000789,
+      "queries": 90,
+      "queriesPerRequest": 3,
+      "activeConnections": 2,
+      "peakConnections": 2
+    }
+  ],
+  "concurrency3BatchMs": [
+    34.415899999999965,
+    32.14390000000094,
+    27.16070000000036,
+    30.309400000000096,
+    27.3757999999998,
+    28.747400000000198,
+    28.209000000000742,
+    33.96810000000005,
+    27.60280000000057,
+    26.550199999999677
+  ]
+}

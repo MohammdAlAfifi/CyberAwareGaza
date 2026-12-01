@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-11-07T19:10:57.789Z",
+  "command": [
+    "C:/Windows/System32/cmd.exe",
+    "/d",
+    "/s",
+    "/c",
+    "pnpm audit --json"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "",
+  "stderr": "The syntax of the command is incorrect.\r\n",
+  "error": "Command failed: C:/Windows/System32/cmd.exe /d /s /c pnpm audit --json\nThe syntax of the command is incorrect.\r\n"
+}

@@ -1,0 +1,6 @@
+▲ Next.js 16.3.6 (webpack)
+✓ Running next.config.ts took 1477ms
+
+  Creating an optimized production build ...
+⨯ page.tsx doesn't have a root layout. To fix this error, make sure every page has a root layout.
+Next.js build worker exited with code: 1 and signal: null

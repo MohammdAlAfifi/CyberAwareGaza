@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-09T21:15:24.982Z",
+  "productionCookiesUnchanged": true,
+  "changes": [
+    "Pass the actual synthetic browser Secure cookie explicitly on same-origin raw HTTP assertions; do not weaken production Secure cookie flags.",
+    "Use exact metric labels to avoid matching Imported anonymous participants when asserting Anonymous participants.",
+    "Update Arabic admin denial URL to the existing unified login route."
+  ]
+}

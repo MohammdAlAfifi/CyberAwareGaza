@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-11-07T19:10:31.211Z",
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "v24.21.0",
+  "environmentKeys": {
+    "ANONYMOUS_SESSION_HOURS": {
+      "configured": true
+    },
+    "APP_ORIGINS": {
+      "configured": true
+    },
+    "APP_TIMEZONE": {
+      "configured": true
+    },
+    "DATABASE_URL": {
+      "configured": true,
+      "local": false,
+      "targetFingerprint": "03d6c297d77a"
+    },
+    "DIRECT_DATABASE_URL": {
+      "configured": true,
+      "local": false,
+      "targetFingerprint": "03d6c297d77a"
+    },
+    "REGISTERED_SESSION_DAYS": {
+      "configured": true
+    },
+    "SESSION_SECRET": {
+      "configured": true
+    },
+    "SUPABASE_CA_CERT_PATH": {
+      "configured": true
+    }
+  },
+  "policy": "Configured remote database is NOT verified disposable. No fixtures/migrations/mutations authorized against it. Tests clear database variables. Launcher sandbox failed; commands use approved external launcher.",
+  "versions": {
+    "name": "cyberawaregaza",
+    "version": "0.1.0",
+    "private": true,
+    "packageManager": "pnpm@11.19.0",
+    "engines": {
+      "node": ">=24.0.0"
+    },
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "format": "prettier --write .",
+      "format:check": "prettier --check .",
+      "lint": "eslint . --max-warnings=0",
+      "typecheck": "tsc --noEmit",
+      "test": "vitest run",
+      "test:watch": "vitest",
+      "test:e2e": "playwright test",
+      "test:e2e:auth": "node --env-file-if-exists=.env.local node_modules/@playwright/test/cli.js test e2e/phase3-auth.spec.ts",
+      "test:e2e:assessment": "node --env-file-if-exists=.env.local node_modules/@playwright/test/cli.js test e2e/phase4-assessment.spec.ts",
+      "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+      "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate-database.mjs",
+      "db:seed": "node --env-file-if-exists=.env.local scripts/seed-foundation.mjs",
+      "db:check": "node --env-file-if-exists=.env.local scripts/check-database.mjs",
+      "db:scoring-v2:preview": "node --env-file-if-exists=.env.local scripts/recalculate-scoring-v2.mjs",
+      "db:scoring-v2:apply": "node --env-file-if-exists=.env.local scripts/recalculate-scoring-v2.mjs --apply",
+      "db:provision-admin": "node --env-file-if-exists=.env.local scripts/provision-admin.mjs"
+    },
+    "dependencies": {
+      "@fontsource/inter": "^5.3.0",
+      "@fontsource/noto-sans-arabic": "^5.3.0",
+      "@ibm/plex-sans-arabic": "^1.1.0",
+      "@node-rs/argon2": "2.2.1",
+      "csv-parse": "^7.0.3",
+      "drizzle-orm": "0.45.3",
+      "exceljs": "^4.4.0",
+      "luxon": "^3.7.2",
+      "next": "16.3.6",
+      "pdfkit": "^0.20.2",
+      "pg": "8.23.0",
+      "react": "19.3.0",
+      "react-dom": "19.3.0",
+      "server-only": "0.0.1",
+      "zod": "4.6.5"
+    },
+    "devDependencies": {
+      "@playwright/test": "1.63.0",
+      "@types/luxon": "^3.7.6",
+      "@types/node": "26.6.3",
+      "@types/pdfkit": "^0.17.6",
+      "@types/pg": "8.23.1",
+      "@types/react": "19.3.0",
+      "@types/react-dom": "19.3.0",
+      "drizzle-kit": "0.31.11",
+      "eslint": "9.39.5",
+      "eslint-config-next": "16.3.6",
+      "prettier": "3.9.9",
+      "typescript": "6.0.3",
+      "vitest": "5.0.2"
+    }
+  },
+  "timezone": "Asia/Hebron"
+}

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-07T19:45:19.027Z",
+  "command": "node security-audit/verify-evidence.mjs",
+  "matrixChecks": 46,
+  "baseline": {
+    "pass": 37,
+    "fail": 5,
+    "blocked": 1,
+    "skipped": 0,
+    "notApplicable": 3
+  },
+  "postFixHttpGroups": {
+    "groups": 25,
+    "pass": 25,
+    "fail": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "notApplicable": 0
+  },
+  "summaryWords": 928,
+  "evidenceFilesChecked": 48,
+  "problems": [],
+  "credentialCheck": "Exact configured secret/database-password matching plus credential-URL/hash patterns; binary exports are synthetic and were separately inspected in file-tests.json",
+  "cleanupVerified": true
+}

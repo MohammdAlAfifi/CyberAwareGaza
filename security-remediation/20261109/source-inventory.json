@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-09T21:53:21.798Z",
+  "runtimeSourceFiles": 123,
+  "matches": {
+    "serverActions": [],
+    "useCache": [],
+    "supabaseClients": [],
+    "storageOrDataApi": [],
+    "inlineStyles": [
+      "components/admin-feedback.tsx",
+      "components/donut-chart.tsx",
+      "components/ui/progress-bar.tsx"
+    ]
+  },
+  "compiledServerActions": {
+    "node": 0,
+    "edge": 0
+  },
+  "policy": "Source feature inventory and final compiled action counts only. Manifest keys and credentials omitted. No claim about external/provider Data API clients."
+}

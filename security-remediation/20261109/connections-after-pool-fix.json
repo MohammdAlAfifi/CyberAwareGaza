@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-11-09T21:39:25.192Z",
+  "label": "after-pool-fix",
+  "observations": [
+    {
+      "route": "/en/home",
+      "connections": [
+        {
+          "application_name": "cyberawaregaza-web",
+          "usename": "cag_runtime",
+          "state": "idle",
+          "count": 1
+        }
+      ],
+      "totalConnections": 1
+    },
+    {
+      "route": "/api/participants/CAG-0097",
+      "connections": [
+        {
+          "application_name": "cyberawaregaza-web",
+          "usename": "cag_runtime",
+          "state": "idle",
+          "count": 1
+        }
+      ],
+      "totalConnections": 1
+    },
+    {
+      "route": "/en/admin",
+      "connections": [
+        {
+          "application_name": "cyberawaregaza-web",
+          "usename": "cag_runtime",
+          "state": "idle",
+          "count": 1
+        }
+      ],
+      "totalConnections": 1
+    },
+    {
+      "route": "/api/admin/exports/participants",
+      "connections": [
+        {
+          "application_name": "cyberawaregaza-web",
+          "usename": "cag_runtime",
+          "state": "idle",
+          "count": 1
+        }
+      ],
+      "totalConnections": 1
+    }
+  ]
+}

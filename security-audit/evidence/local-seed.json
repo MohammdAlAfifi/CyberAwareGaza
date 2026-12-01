@@ -1,0 +1,5 @@
+{
+  "timestamp": "2026-11-07T19:14:16.976Z",
+  "exitCode": 0,
+  "stdout": "Seeded foundation counters and rubric cyberawaregaza-safe-decisions-v2 (25 rules) via DIRECT_DATABASE_URL 127.0.0.1:54917/security_audit_synthetic (project cc02e42fef62, TLS local plaintext, PostgreSQL 18.6); no research response data was inserted.\n"
+}

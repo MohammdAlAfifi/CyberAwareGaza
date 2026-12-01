@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-11-09T21:46:09.040Z",
+  "mode": "enforce",
+  "environment": "Isolated Next production build, real synthetic database, no mocked persistence",
+  "browser": "153.0.8010.12",
+  "checks": [
+    {
+      "name": "English/Arabic assets, fonts, RTL and root locale redirect",
+      "status": "PASS",
+      "observed": "Both language pages and saved-locale root redirect verified"
+    },
+    {
+      "name": "Real signup hydration, secure session and persistent account",
+      "status": "PASS",
+      "observed": "Browser form stored a real synthetic account; secure cookie and Arabic dashboard verified"
+    },
+    {
+      "name": "Real assessment writes, result/history and feedback UI persistence",
+      "status": "PASS",
+      "observed": "8 real draft writes, completion, Arabic feedback UI storage, results and history"
+    },
+    {
+      "name": "Admin views, charts and browser downloads",
+      "status": "PASS",
+      "observed": "7 admin views, style attributes/charts, CSV/XLSX/PDF browser downloads"
+    },
+    {
+      "name": "Fresh nonce overrides forged request header and blocks untrusted script in enforcement",
+      "status": "PASS",
+      "observed": {
+        "executed": 0,
+        "events": [
+          "enforce"
+        ]
+      }
+    }
+  ],
+  "pageObservations": [
+    {
+      "route": "/en",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/signup",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/home",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/assessment",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/assessment/completed/a468c1d0-cf1c-4789-9b25-cecd502e76f0",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/results/a468c1d0-cf1c-4789-9b25-cecd502e76f0",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/home",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/admin/participants",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin/assessments",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/admin/scenario-analytics",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin/feedbacks",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/admin/import-export",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin/settings",
+      "status": 200,
+      "inlineScripts": 3,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    }
+  ],
+  "unexpectedViolations": [],
+  "pageErrors": []
+}

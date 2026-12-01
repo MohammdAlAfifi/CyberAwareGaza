@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-11-07T19:43:03.3837875Z",
+  "scope": "Audit-owned local processes and temporary target credential file only",
+  "postgresOutput": "waiting for server to shut down.... done\r\nserver stopped\r\n",
+  "postgresExitCode": 0,
+  "appOutput": "SUCCESS: The process with PID 13360 (child process of PID 2036) has been terminated.\r\nSUCCESS: The process with PID 2036 (child process of PID 1332) has been terminated.\r\n",
+  "appExitCode": 0,
+  "testCredentialsRemoved": true,
+  "remainingListeners": []
+}

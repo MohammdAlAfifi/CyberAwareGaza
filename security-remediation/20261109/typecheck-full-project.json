@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-09T21:27:50.544Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "cwd": "D:\\CyberGaza\\tmp\\remediation-20261109b\\app",
+  "exitCode": 0
+}

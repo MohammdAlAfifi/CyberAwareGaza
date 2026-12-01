@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
+import { Pool } from 'pg';
+const local=parseEnv(readFileSync('.env.local','utf8'));
+const pool=new Pool({connectionString:local.DATABASE_URL,max:1,ssl:{rejectUnauthorized:true,ca:readFileSync(local.SUPABASE_CA_CERT_PATH)},options:'-c default_transaction_read_only=on -c statement_timeout=12000',application_name:'cyberawaregaza-remediation-readonly'});
+const c=await pool.connect();await c.query('BEGIN READ ONLY');
+const tables=(await c.query("select n.nspname,c.relname,pg_get_userbyid(a.grantee) as grantee,a.privilege_type,a.is_grantable from pg_class c join pg_namespace n on n.oid=c.relnamespace cross join lateral aclexplode(c.relacl) a where n.nspname='public' and c.relkind='r' and pg_get_userbyid(a.grantee) in ('anon','authenticated') order by 1,2,3,4")).rows;
+const defaults=(await c.query("select pg_get_userbyid(d.defaclrole) as owner,n.nspname,d.defaclobjtype,pg_get_userbyid(a.grantee) as grantee,a.privilege_type,a.is_grantable from pg_default_acl d join pg_namespace n on n.oid=d.defaclnamespace cross join lateral aclexplode(d.defaclacl) a where n.nspname='public' and d.defaclrole=(select oid from pg_roles where rolname=current_user) and pg_get_userbyid(a.grantee) in ('anon','authenticated') order by 1,2,3,4,5")).rows;
+await c.query('ROLLBACK');c.release();await pool.end();
+const q=x=>'"'+x.replaceAll('"','""')+'"',option=x=>x?' WITH GRANT OPTION':'';
+let sql='-- Restores exact directly observed application/API ACL entries. REVIEW ONLY.\n-- Reintroduces F-02 permissions; use only for a reviewed compatibility rollback.\nBEGIN;\nSET LOCAL lock_timeout = \'2s\';\n';
+for(const r of tables)sql+=`GRANT ${r.privilege_type} ON TABLE ${q(r.nspname)}.${q(r.relname)} TO ${q(r.grantee)}${option(r.is_grantable)};\n`;
+for(const r of defaults)sql+=`ALTER DEFAULT PRIVILEGES FOR ROLE ${q(r.owner)} IN SCHEMA ${q(r.nspname)} GRANT ${r.privilege_type} ON ${{r:'TABLES',S:'SEQUENCES',f:'FUNCTIONS'}[r.defaclobjtype]} TO ${q(r.grantee)}${option(r.is_grantable)};\n`;
+sql+='COMMIT;\n';
+await fs.writeFile('security-remediation/20261109/acl-metadata.json',JSON.stringify({timestamp:new Date().toISOString(),policy:'Read-only catalog ACL inspection only; no participant records',tables,defaults},null,2));
+await fs.writeFile('security-remediation/20261109/rollback-api-grants.sql',sql);console.log({directAclEntries:tables.length,defaultEntries:defaults.length});

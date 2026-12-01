@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-11-09T21:53:23.158Z",
+  "baseline": "Pre-remediation working copy (preserved parser fix) + identical root-layout prerequisite, Next 16.3.6 webpack",
+  "final": "Final Next 16.4.1 default Turbopack build with CSP, restricted role and production pool reuse",
+  "control": "Same final source, compiler, runtime role, dataset counts and pool fix, excluding Proxy only; measurement artifact, not a release candidate",
+  "dataset": {
+    "participants": 7,
+    "assessment_attempts": 6,
+    "responses": 24,
+    "assessment_feedback": 1,
+    "import_batches": 2,
+    "import_rows": 6
+  },
+  "rows": [
+    {
+      "route": "landing",
+      "baselineP50": 7.350000000000023,
+      "baselineP95": 10.828000000000088,
+      "finalP50": 7.178200000000061,
+      "finalP95": 9.065400000000068,
+      "controlP50": 7.1100999999999885,
+      "medianProxyDifference": 0.06810000000007221,
+      "queriesPerRequest": 0,
+      "peakConnections": 1
+    },
+    {
+      "route": "arabic",
+      "baselineP50": 6.366899999999987,
+      "baselineP95": 10.449100000000044,
+      "finalP50": 8.578300000000127,
+      "finalP95": 13.46180000000004,
+      "controlP50": 6.337399999999889,
+      "medianProxyDifference": 2.240900000000238,
+      "queriesPerRequest": 0,
+      "peakConnections": 1
+    },
+    {
+      "route": "dashboard",
+      "baselineP50": 10.474899999999707,
+      "baselineP95": 14.686500000000251,
+      "finalP50": 9.366100000000188,
+      "finalP95": 11.747899999999845,
+      "controlP50": 8.624900000000252,
+      "medianProxyDifference": 0.7411999999999352,
+      "queriesPerRequest": 4,
+      "peakConnections": 1
+    },
+    {
+      "route": "results",
+      "baselineP50": 16.576000000000022,
+      "baselineP95": 29.402900000000045,
+      "finalP50": 11.67599999999993,
+      "finalP95": 16.573799999999665,
+      "controlP50": 11.997899999999845,
+      "medianProxyDifference": -0.32189999999991414,
+      "queriesPerRequest": 4,
+      "peakConnections": 1
+    },
+    {
+      "route": "analytics",
+      "baselineP50": 27.640699999999924,
+      "baselineP95": 35.1266999999998,
+      "finalP50": 14.572299999999814,
+      "finalP95": 19.364000000000033,
+      "controlP50": 13.904299999999239,
+      "medianProxyDifference": 0.6680000000005748,
+      "queriesPerRequest": 8,
+      "peakConnections": 1
+    },
+    {
+      "route": "feedback-analytics",
+      "baselineP50": 17.39759999999933,
+      "baselineP95": 25.76890000000003,
+      "finalP50": 12.898599999999533,
+      "finalP95": 18.053899999999885,
+      "controlP50": 12.459799999999632,
+      "medianProxyDifference": 0.43879999999990105,
+      "queriesPerRequest": 7,
+      "peakConnections": 1
+    },
+    {
+      "route": "csv-export",
+      "baselineP50": 6.508199999999306,
+      "baselineP95": 92.01320000000032,
+      "finalP50": 5.369499999999789,
+      "finalP95": 6.300799999999981,
+      "controlP50": 5.829499999999825,
+      "medianProxyDifference": -0.4600000000000364,
+      "queriesPerRequest": 3,
+      "peakConnections": 1
+    }
+  ],
+  "notes": [
+    "30 samples after 8 warmups per route; local loopback measurements, not a production SLA or statistical equivalence proof.",
+    "Original baseline and final use different compiler/framework versions; the same-version control isolates the final Proxy comparison.",
+    "Earlier webpack/initial default probes were slower and remain saved. Do not pool them into the final estimates. The early default probe has a legacy hard-coded webpack label; build-default-final.json records its actual Turbopack build.",
+    "Two actual local-server connections across page/API module graphs were confirmed before pool reuse; pg_stat_activity verifies one after the fix.",
+    "All representative query counts match; no application data cache or scoring change introduced. Hosting overhead/region latency still require preview measurements."
+  ]
+}

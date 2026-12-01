@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-09T21:22:42.742Z",
+  "checks": [
+    "API ACL rollback restores all 304 directly observed entries, including MAINTAIN and grant options",
+    "Forward API SQL removes all direct entries again, including MAINTAIN",
+    "New synthetic table and identity sequence do not inherit API role grants",
+    "Runtime rollback disables login and removes only its policies/grants",
+    "All 19 table contents identical after complete forward/rollback/forward round trip"
+  ],
+  "status": "PASS",
+  "productionTouched": false
+}

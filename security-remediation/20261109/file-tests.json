@@ -1,0 +1,98 @@
+{
+  "command": "node security-audit/file-tests.mjs",
+  "checks": [
+    {
+      "id": "N05",
+      "purpose": "CSV import validates syntax, consent, partial rows and replay/concurrency",
+      "expected": "Invalid rows prevent commit until explicit exclusion; nonconsenting answers not retained; exactly one imported completion",
+      "observed": "Two concurrent confirms: one 200 and one controlled 400; only one imported completion. Real source files were never read.",
+      "status": "PASS",
+      "timestamp": "2026-11-09T21:39:29.112Z",
+      "method": "runtime",
+      "environment": "isolated synthetic PostgreSQL + local HTTP",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T21:39:29.159Z",
+          "route": "/api/admin/imports/preview",
+          "status": 400,
+          "ok": false,
+          "error": "request_failed",
+          "message": "Exactly one timestamp column (طابع زمني / Timestamp) is required."
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.167Z",
+          "route": "/api/admin/imports/preview",
+          "status": 400,
+          "ok": false,
+          "error": "request_failed",
+          "message": "Select a CSV file."
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.203Z",
+          "route": "/api/admin/imports/preview",
+          "status": 400,
+          "ok": false,
+          "error": "request_failed",
+          "message": "The CSV exceeds the 5 MB limit."
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.227Z",
+          "route": "/api/admin/imports/preview",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.248Z",
+          "route": "/api/admin/imports/confirm",
+          "status": 400,
+          "ok": false,
+          "error": "request_failed",
+          "message": "Every invalid consenting row must be corrected or explicitly excluded."
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.257Z",
+          "route": "/api/admin/imports/confirm",
+          "status": 400,
+          "ok": false,
+          "error": "request_failed",
+          "message": "Invalid Record Length: expect 10, got 1 on line 64"
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.295Z",
+          "route": "/api/admin/imports/confirm",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.297Z",
+          "route": "/api/admin/imports/confirm",
+          "status": 400,
+          "ok": false,
+          "error": "request_failed",
+          "message": "This preview was already processed."
+        },
+        {
+          "timestamp": "2026-11-09T21:39:29.323Z",
+          "route": "/api/admin/imports/preview",
+          "status": 200,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "purpose": "CSV/XLSX formula neutralization and PDF/Excel data minimization",
+      "expected": "Formula name is text; exports contain synthetic assessment fields and no credential/session columns",
+      "observed": {
+        "xlsxSheets": 2,
+        "pdfBytes": 801213,
+        "disclosureReview": "Explicit selected-field mapping reviewed in export/query.ts and builders; binary absence checks are supporting evidence, not exhaustive PDF semantic extraction."
+      },
+      "status": "PASS",
+      "timestamp": "2026-11-09T21:39:29.324Z",
+      "method": "runtime",
+      "environment": "isolated synthetic PostgreSQL + local HTTP",
+      "requests": []
+    }
+  ]
+}

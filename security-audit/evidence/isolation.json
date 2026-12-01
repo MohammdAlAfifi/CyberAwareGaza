@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-07T19:14:16.579Z",
+  "identity": {
+    "name": "security_audit_synthetic",
+    "address": "127.0.0.1/32",
+    "port": 54917,
+    "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit"
+  },
+  "emptyPublicTables": 0,
+  "configuredRemoteDatabaseUsed": false,
+  "databaseDir": "D:\\CyberGaza\\tmp\\security-pg",
+  "applicationDir": "D:\\CyberGaza\\tmp\\security-app",
+  "bind": "127.0.0.1",
+  "credentials": "fresh random, held only in ignored tmp/security-target.json",
+  "migrationMethod": "Drizzle migrate directly; repository wrapper pre-alters enum types before their initial creation, unsuitable for a fresh DB. No production schema operations."
+}

@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-09T21:20:54.027Z",
+  "changes": [
+    "Use the existing admin copy label Logout rather than participant Sign out.",
+    "Scope the visible source-label assertion when multiple legitimate imported rows exist."
+  ],
+  "originalSpecsUnchanged": true
+}

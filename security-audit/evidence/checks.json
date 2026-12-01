@@ -1,0 +1,1311 @@
+{
+  "generatedAt": "2026-11-07T19:43:06.115Z",
+  "counting": "Each matrix ID is one grouped check. PASS+FAIL=executed. Supporting test cases/HTTP requests/scanner rules are not additional matrix checks.",
+  "baseline": {
+    "pass": 37,
+    "fail": 5,
+    "blocked": 1,
+    "skipped": 0,
+    "notApplicable": 3
+  },
+  "executed": 42,
+  "retests": {
+    "groups": 25,
+    "pass": 25,
+    "fail": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "notApplicable": 0
+  },
+  "checks": [
+    {
+      "id": "A01",
+      "area": "Authentication",
+      "purpose": "Registration rejects role injection and malformed/short credentials; accepts independent English/Arabic participants",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:36.104Z",
+      "expected": "400 without account insertion; valid registration 200",
+      "observed": "Invalid role/short passwords: 400, no insertion; English/Arabic signup: 200; stored role participant.",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A02",
+      "area": "Authentication",
+      "purpose": "Duplicate and two-way concurrent usernames",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:36.313Z",
+      "expected": "409 duplicate; concurrency creates exactly one account",
+      "observed": "Duplicate normalized username: 409; two concurrent signups: 200/409, one account.",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A03",
+      "area": "Authentication",
+      "purpose": "Persisted password hash uses reviewed Argon2id parameters and verifies correctly",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:36.422Z",
+      "expected": "Argon2id m=19456,t=2,p=1; no plaintext",
+      "observed": "Hash scheme/parameters and verification asserted; hash never recorded",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A04",
+      "area": "Authentication",
+      "purpose": "Existing/absent account errors and participant at admin login",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:36.480Z",
+      "expected": "Identical generic 401 failures",
+      "observed": "Generic responses equal; statistical timing enumeration was not established",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A05",
+      "area": "Authentication",
+      "purpose": "Bounded same-account limiter and legitimate recovery",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:36.602Z",
+      "expected": "First ten failed logins 401; eleventh 429; valid login works after synthetic limiter reset",
+      "observed": "11 sequential attempts, no stress/load test",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A06",
+      "area": "Authentication",
+      "purpose": "Login rotates and revokes the presented session",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:37.125Z",
+      "expected": "New token differs; old session revoked",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A07",
+      "area": "Authentication",
+      "purpose": "Expired session rejection using isolated timestamps",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:41.824Z",
+      "expected": "Expired token denied; fixed expiry not extended by access",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A08",
+      "area": "Authentication",
+      "purpose": "Logout revokes a registered token and expires cookie",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:42.102Z",
+      "expected": "200 logout; old token rejected",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A09",
+      "area": "Authentication",
+      "purpose": "Cookie flags and independent anonymous sessions",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:37.184Z",
+      "expected": "HttpOnly; SameSite=Lax; Path=/; anonymous has no Expires; production Secure reviewed separately",
+      "observed": "Local HTTP dev cookie flags verified. Secure on production is source/unit verification only.",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A10",
+      "area": "Authentication",
+      "purpose": "Existing administrator forced password change and older-session revocation",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:42.141Z",
+      "expected": "Bootstrap restricted; wrong/reused password denied; valid change rotates all sessions",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "A11",
+      "area": "Authentication",
+      "purpose": "Registration username enumeration",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/route-tests.mjs",
+      "timestamp": "2026-11-07T19:31:59.506Z",
+      "expected": "Unavailable and existing usernames are not distinguishable (ASVS V6.3.8).",
+      "observed": "Fresh synthetic signup 200/ok versus duplicate 409/signup_unavailable; login generic failures separately pass A04.",
+      "status": "FAIL",
+      "evidence": [
+        "routes.json",
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V6.3.1",
+        "V6.3.8",
+        "V7.2.4",
+        "V7.3.2",
+        "V7.4.1",
+        "V11.4.2",
+        "WSTG-v42-IDNT-02",
+        "WSTG-v42-IDNT-04",
+        "WSTG-v42-ATHN-03",
+        "WSTG-v42-ATHN-09",
+        "WSTG-v42-SESS-02",
+        "WSTG-v42-SESS-03",
+        "WSTG-v42-SESS-06",
+        "WSTG-v42-SESS-07"
+      ]
+    },
+    {
+      "id": "Z01",
+      "area": "Authorization",
+      "purpose": "Direct unauthenticated page/API access for every route family",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:37.236Z",
+      "expected": "Protected pages redirect; all administrative APIs deny before mutation",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V8.2.1",
+        "V8.2.2",
+        "V8.2.3",
+        "WSTG-v42-ATHZ-02",
+        "WSTG-v42-ATHZ-03",
+        "WSTG-v42-ATHZ-04"
+      ]
+    },
+    {
+      "id": "Z02",
+      "area": "Authorization",
+      "purpose": "Registered result/history/feedback ownership and identifier tampering",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:40.157Z",
+      "expected": "Owner result 200; foreign result 404; cross-user submissions cannot modify completion",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V8.2.1",
+        "V8.2.2",
+        "V8.2.3",
+        "WSTG-v42-ATHZ-02",
+        "WSTG-v42-ATHZ-03",
+        "WSTG-v42-ATHZ-04"
+      ]
+    },
+    {
+      "id": "Z03",
+      "area": "Authorization",
+      "purpose": "Two anonymous sessions cannot share assessment state",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:41.237Z",
+      "expected": "Independent attempts; foreign writes denied without changing drafts",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json",
+        "supplemental.json"
+      ],
+      "standards": [
+        "V8.2.1",
+        "V8.2.2",
+        "V8.2.3",
+        "WSTG-v42-ATHZ-02",
+        "WSTG-v42-ATHZ-03",
+        "WSTG-v42-ATHZ-04"
+      ]
+    },
+    {
+      "id": "Z04",
+      "area": "Authorization",
+      "purpose": "Admin operations allowed while registered and anonymous callers denied",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:42.866Z",
+      "expected": "Admin pages 200; participant/anonymous API 401; denied deletes preserve rows",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json",
+        "supplemental.json"
+      ],
+      "standards": [
+        "V8.2.1",
+        "V8.2.2",
+        "V8.2.3",
+        "WSTG-v42-ATHZ-02",
+        "WSTG-v42-ATHZ-03",
+        "WSTG-v42-ATHZ-04"
+      ]
+    },
+    {
+      "id": "Z05",
+      "area": "Authorization",
+      "purpose": "All exports restricted and valid formats use private no-store; synthetic admin deletion works",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:45.387Z",
+      "expected": "Admin CSV/XLSX/PDF 200; no credentials; delete removes synthetic participant only",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json",
+        "supplemental.json"
+      ],
+      "standards": [
+        "V8.2.1",
+        "V8.2.2",
+        "V8.2.3",
+        "WSTG-v42-ATHZ-02",
+        "WSTG-v42-ATHZ-03",
+        "WSTG-v42-ATHZ-04"
+      ]
+    },
+    {
+      "id": "Z06",
+      "area": "Authorization",
+      "purpose": "Direct Server Action access",
+      "method": "static/review",
+      "environment": "L",
+      "procedure": "Source directive inventory; inspect only counts in compiled server-reference-manifest.json.",
+      "timestamp": "2026-11-07T19:31:59.562Z",
+      "expected": "Authenticate every existing Server Action.",
+      "observed": "No use-server directives and zero node/edge actions. Mutations are Route Handlers; action-specific tests have no endpoint.",
+      "status": "NOT APPLICABLE",
+      "evidence": [
+        "routes.json",
+        "static-analysis.json",
+        "manual-review.json"
+      ],
+      "standards": [
+        "V8.2.1",
+        "V8.2.2",
+        "V8.2.3",
+        "WSTG-v42-ATHZ-02",
+        "WSTG-v42-ATHZ-03",
+        "WSTG-v42-ATHZ-04"
+      ]
+    },
+    {
+      "id": "D01",
+      "area": "Database",
+      "purpose": "Effective role privileges, Supabase API grants/RLS, verified TLS",
+      "method": "runtime metadata/review",
+      "environment": "M",
+      "procedure": "node security-audit/run.mjs metadata; default_transaction_read_only=on; BEGIN READ ONLY; pg_roles/pg_class/grants/pg_policies only.",
+      "timestamp": "2026-11-07T19:10:33.387Z",
+      "expected": "Least privilege; RLS boundary understood; verified TLS.",
+      "observed": "TLSv1.3 authorized. Runtime owns 19 tables, BYPASSRLS/CREATEROLE/CREATEDB true. RLS enabled, no policies; anon/authenticated grants include TRUNCATE. No participant rows queried. See F-01/F-02.",
+      "status": "FAIL",
+      "evidence": [
+        "database-metadata.json"
+      ],
+      "standards": [
+        "V1.2.4",
+        "V13.2.2",
+        "V13.3.1",
+        "V14.2.2",
+        "V15.3.1",
+        "V16.5.1",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-ERRH-01"
+      ]
+    },
+    {
+      "id": "D02",
+      "area": "Database",
+      "purpose": "Parameterized query/injection review",
+      "method": "static/review",
+      "environment": "R/L",
+      "procedure": "Review source files hashed in manual-review.json; node security-audit/run.mjs static; ",
+      "timestamp": "2026-11-07T19:35:48.569Z",
+      "expected": "User values cannot alter SQL structure",
+      "observed": "Drizzle expressions and tagged SQL parameterize user values; no sql.raw sink found in tracked source inventory. Dynamic identifiers in application queries are fixed/typed fragments. Synthetic login injection rejected; this is not exhaustive query fuzzing.",
+      "status": "PASS",
+      "evidence": [
+        "manual-review.json"
+      ],
+      "standards": [
+        "V1.2.4",
+        "V13.2.2",
+        "V13.3.1",
+        "V14.2.2",
+        "V15.3.1",
+        "V16.5.1",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-ERRH-01"
+      ]
+    },
+    {
+      "id": "D03",
+      "area": "Database",
+      "purpose": "Constraints, ownership, transactions and duplicate prevention",
+      "method": "runtime/review",
+      "environment": "L",
+      "procedure": "node security-audit/supplemental.mjs; transactionally attempt duplicate account, invalid feedback rating and foreign owner, ROLLBACK.",
+      "timestamp": "2026-11-07T19:28:45.915Z",
+      "expected": "23505/23514/23503; all substantive table snapshots unchanged after rollback.",
+      "observed": "All expected SQLSTATEs observed; rollback snapshots match. HTTP duplicate/ownership tests and existing temp-table integration tests provide further evidence.",
+      "status": "PASS",
+      "evidence": [
+        "supplemental.json",
+        "http-original.json",
+        "unit-isolated-results.json"
+      ],
+      "standards": [
+        "V1.2.4",
+        "V13.2.2",
+        "V13.3.1",
+        "V14.2.2",
+        "V15.3.1",
+        "V16.5.1",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-ERRH-01"
+      ]
+    },
+    {
+      "id": "D04",
+      "area": "Database",
+      "purpose": "Secrets and credential exposure",
+      "method": "static/review",
+      "environment": "R/L",
+      "procedure": "Review source files hashed in manual-review.json; node security-audit/run.mjs static; node security-audit/run.mjs secrets-history",
+      "timestamp": "2026-11-07T19:35:48.569Z",
+      "expected": "Credentials remain server-side",
+      "observed": "server-only DB/env/auth modules; no public-prefixed credential; .env.local ignored and absent from git ls-files .env.local .env. Pattern candidates are localhost test URLs; known configured credentials absent from 25-commit history scan. Generic unknown historic secrets remain outside this limited scanner.",
+      "status": "PASS",
+      "evidence": [
+        "manual-review.json",
+        "static-analysis.json",
+        "secret-history.json"
+      ],
+      "standards": [
+        "V1.2.4",
+        "V13.2.2",
+        "V13.3.1",
+        "V14.2.2",
+        "V15.3.1",
+        "V16.5.1",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-ERRH-01"
+      ]
+    },
+    {
+      "id": "D05",
+      "area": "Database",
+      "purpose": "Caching and error/log disclosure",
+      "method": "static/review",
+      "environment": "R/L",
+      "procedure": "Review source files hashed in manual-review.json; node security-audit/run.mjs static; ",
+      "timestamp": "2026-11-07T19:35:48.569Z",
+      "expected": "No sensitive caches, SQL/credential errors or research-data logs",
+      "observed": "Owned result DTOs; export downloads private no-store. Browser pages use session reads. HTTP tests return controlled errors. Existing database-error unit test masks SQL/parameters. adminApiFailure forwards other Error messages to authenticated admins: residual diagnostic leakage warning, not reproduced with a sensitive real exception. Production logs and authenticated response caching not accessible.",
+      "status": "PASS",
+      "evidence": [
+        "manual-review.json",
+        "http-original.json",
+        "http-retest.json",
+        "unit-results.json",
+        "file-tests.json"
+      ],
+      "standards": [
+        "V1.2.4",
+        "V13.2.2",
+        "V13.3.1",
+        "V14.2.2",
+        "V15.3.1",
+        "V16.5.1",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-ERRH-01"
+      ]
+    },
+    {
+      "id": "D06",
+      "area": "Database",
+      "purpose": "Backup configuration and restoration",
+      "method": "static/review",
+      "environment": "R/M/L",
+      "procedure": "Review source files hashed in manual-review.json; node security-audit/run.mjs static; ",
+      "timestamp": "2026-11-07T19:35:48.569Z",
+      "expected": "Verified backups and isolated restoration",
+      "observed": "Recovery guide recommends encrypted logical backups and isolated restore; provider schedule, retention, artifacts and keys unavailable. Packaged runtime includes pg_ctl but no pg_dump/pg_restore on inspected bin path; production backup and restoration tests BLOCKED. No backup command was run against research data.",
+      "status": "BLOCKED",
+      "evidence": [
+        "manual-review.json"
+      ],
+      "standards": [
+        "V1.2.4",
+        "V13.2.2",
+        "V13.3.1",
+        "V14.2.2",
+        "V15.3.1",
+        "V16.5.1",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-ERRH-01"
+      ]
+    },
+    {
+      "id": "I01",
+      "area": "Assessment",
+      "purpose": "Each scenario accepts only an option from that scenario",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:39.730Z",
+      "expected": "Cross-scenario identifier 400; exactly eight valid drafts",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V2.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-02",
+        "WSTG-v42-BUSL-03",
+        "WSTG-v42-BUSL-04",
+        "WSTG-v42-BUSL-05"
+      ]
+    },
+    {
+      "id": "I02",
+      "area": "Assessment",
+      "purpose": "Incomplete attempts and cross-user answer writes",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:39.574Z",
+      "expected": "Incomplete 400; foreign attempt write denied; no unauthorized change",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V2.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-02",
+        "WSTG-v42-BUSL-03",
+        "WSTG-v42-BUSL-04",
+        "WSTG-v42-BUSL-05"
+      ]
+    },
+    {
+      "id": "I03",
+      "area": "Assessment",
+      "purpose": "Three-way concurrent finalization followed by replay",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:40.016Z",
+      "expected": "All 200; eight persisted responses and single completion",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V2.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-02",
+        "WSTG-v42-BUSL-03",
+        "WSTG-v42-BUSL-04",
+        "WSTG-v42-BUSL-05"
+      ]
+    },
+    {
+      "id": "I04",
+      "area": "Assessment",
+      "purpose": "Client score/role fields cannot replace server-calculated values",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:40.131Z",
+      "expected": "Client 999/high/admin ignored; server score remains 42 and medium",
+      "observed": "Forged total=999, risk=high, role=admin ignored; documented fixture stays 42/80, 52.5%, Medium.",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V2.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-02",
+        "WSTG-v42-BUSL-03",
+        "WSTG-v42-BUSL-04",
+        "WSTG-v42-BUSL-05"
+      ]
+    },
+    {
+      "id": "F01",
+      "area": "Feedback",
+      "purpose": "Feedback validates all rating bounds, consent and optional fields; skipping leaves assessment valid",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:41.462Z",
+      "expected": "Invalid ratings/consent 400; skip creates no feedback",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V8.2.2",
+        "V15.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-03"
+      ]
+    },
+    {
+      "id": "F02",
+      "area": "Feedback",
+      "purpose": "Concurrent feedback and replays preserve the original response",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:41.615Z",
+      "expected": "Three parallel submissions yield one feedback record; scores unchanged",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V8.2.2",
+        "V15.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-03"
+      ]
+    },
+    {
+      "id": "F03",
+      "area": "Feedback",
+      "purpose": "Stored comments render escaped in admin analytics and scores/counts remain independent",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:44.633Z",
+      "expected": "HTML encoded; count=1; assessment still 42",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V2.2.1",
+        "V8.2.2",
+        "V15.3.1",
+        "V15.4.2",
+        "WSTG-v42-BUSL-01",
+        "WSTG-v42-BUSL-03"
+      ]
+    },
+    {
+      "id": "N01",
+      "area": "Inputs",
+      "purpose": "Stored display-name XSS and SQL payloads are encoded/parameterized",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:45.149Z",
+      "expected": "Display name escaped; injected username fails validation; tables unchanged",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json",
+        "supplemental.json"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N02",
+      "area": "Inputs",
+      "purpose": "CSRF rejects absent, unrelated, suffix-spoofed and null origins",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:41.699Z",
+      "expected": "403 before mutation; exact configured origin succeeds elsewhere",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N03",
+      "area": "Inputs",
+      "purpose": "SSRF, redirects and header injection",
+      "method": "runtime/review",
+      "environment": "L",
+      "procedure": "node security-audit/supplemental.mjs; unallowlisted image URL, next/returnTo query, CRLF export-kind identifier.",
+      "timestamp": "2026-11-07T19:28:43.093Z",
+      "expected": "400 image URL; no external redirect/injected header.",
+      "observed": "Unallowlisted image URL 400; login remains local 200; malformed export kind 404 without X-Audit header.",
+      "status": "PASS",
+      "evidence": [
+        "supplemental.json",
+        "manual-review.json"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N03-command",
+      "area": "Inputs",
+      "purpose": "OS command injection",
+      "method": "static/review",
+      "environment": "R",
+      "procedure": "Review app/src/components sinks; fixed font/logo/CA reads and in-memory CSV parser.",
+      "timestamp": "2026-11-07T19:35:48.569Z",
+      "expected": "Command-injection sink protection",
+      "observed": "No user-controlled shell or OS process execution in app/src/components. Audit tooling and controlled maintenance scripts excluded from web-sink inventory. Active command injection NOT APPLICABLE.",
+      "status": "NOT APPLICABLE",
+      "evidence": [
+        "manual-review.json",
+        "static-analysis.json",
+        "file-tests.json"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N03-filesystem",
+      "area": "Inputs",
+      "purpose": "Filesystem path traversal",
+      "method": "static/review",
+      "environment": "R",
+      "procedure": "Review app/src/components sinks; fixed font/logo/CA reads and in-memory CSV parser.",
+      "timestamp": "2026-11-07T19:35:48.569Z",
+      "expected": "Prevent user-controlled filesystem access",
+      "observed": "CSV is parsed in memory; uploaded filename is normalized for audit display, not used as a filesystem path. PDF fonts/logo and CA certificate paths are fixed/server-configured. No user-path file read/write endpoint. Active filesystem traversal NOT APPLICABLE; malicious upload filename exercised in N05.",
+      "status": "NOT APPLICABLE",
+      "evidence": [
+        "manual-review.json",
+        "static-analysis.json",
+        "file-tests.json"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N04",
+      "area": "Inputs",
+      "purpose": "JSON media type, malformed input and streamed byte limit",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/http-tests.mjs original",
+      "timestamp": "2026-11-07T19:22:41.768Z",
+      "expected": "415 for text/plain; 400 malformed; 413 above 64 KiB",
+      "observed": "Original status sequence 401/400/400 versus expected 415/400/413. Four of six parser regression cases failed before fix.",
+      "status": "FAIL",
+      "evidence": [
+        "http-original.json"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N05",
+      "area": "Inputs",
+      "purpose": "CSV import validates syntax, consent, partial rows and replay/concurrency",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/file-tests.mjs",
+      "timestamp": "2026-11-07T19:25:53.615Z",
+      "expected": "Invalid rows prevent commit until explicit exclusion; nonconsenting answers not retained; exactly one imported completion",
+      "observed": "Two concurrent confirms: one 200 and one controlled 400; only one imported completion. Real source files were never read.",
+      "status": "PASS",
+      "evidence": [
+        "file-tests.json",
+        "synthetic-export.xlsx",
+        "synthetic-export.pdf"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "N06",
+      "area": "Inputs",
+      "purpose": "CSV/XLSX formula neutralization and PDF/Excel data minimization",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "node security-audit/file-tests.mjs",
+      "timestamp": "2026-11-07T19:25:54.110Z",
+      "expected": "Formula name is text; exports contain synthetic assessment fields and no credential/session columns",
+      "observed": "{\"xlsxSheets\":2,\"pdfBytes\":801128,\"disclosureReview\":\"Explicit selected-field mapping reviewed in export/query.ts and builders; binary absence checks are supporting evidence, not exhaustive PDF semantic extraction.\"}",
+      "status": "PASS",
+      "evidence": [
+        "file-tests.json",
+        "synthetic-export.xlsx",
+        "synthetic-export.pdf"
+      ],
+      "standards": [
+        "V1.2.1",
+        "V1.2.4",
+        "V1.2.10",
+        "V2.2.1",
+        "V3.5.1",
+        "V15.2.2",
+        "WSTG-v42-INPV-01",
+        "WSTG-v42-INPV-02",
+        "WSTG-v42-INPV-05",
+        "WSTG-v42-INPV-12",
+        "WSTG-v42-INPV-15",
+        "WSTG-v42-INPV-19",
+        "WSTG-v42-SESS-05",
+        "WSTG-v42-BUSL-08"
+      ]
+    },
+    {
+      "id": "P01",
+      "area": "Deployment",
+      "purpose": "Public HTTPS/TLS and HTTP redirect",
+      "method": "runtime",
+      "environment": "P",
+      "procedure": "node security-audit/run.mjs production; node security-audit/production-head.mjs",
+      "timestamp": "2026-11-07T19:29:39.524Z",
+      "expected": "Trusted HTTPS; HTTP public page redirects to HTTPS.",
+      "observed": "Trusted TLSv1.3 handshake; public HTTP /en returns 308 to HTTPS. Protocol negotiation only; no exhaustive cipher/downgrade enumeration.",
+      "status": "PASS",
+      "evidence": [
+        "production-observations.json",
+        "production-tls-map.json"
+      ],
+      "standards": [
+        "V3.4.1",
+        "V3.4.2",
+        "V3.4.3",
+        "V3.4.4",
+        "V3.4.6",
+        "V12.2.1",
+        "V13.4.1",
+        "V13.4.2",
+        "WSTG-v42-CRYP-01",
+        "WSTG-v42-CLNT-07",
+        "WSTG-v42-CLNT-09"
+      ]
+    },
+    {
+      "id": "P02",
+      "area": "Deployment",
+      "purpose": "CSP/HSTS, clickjacking, headers and CORS",
+      "method": "runtime/review",
+      "environment": "P/R",
+      "procedure": "Review next.config.ts and sampled public response headers; no cross-origin active production requests.",
+      "timestamp": "2026-11-07T19:10:35.900Z",
+      "expected": "Browser hardening includes a restrictive CSP and framing controls; no sensitive credentialed wildcard CORS.",
+      "observed": "HSTS, DENY, nosniff, referrer/opener controls present; CSP/frame-ancestors absent. Wildcard ACAO only observed on a public static 404; no sensitive CORS leak established.",
+      "status": "FAIL",
+      "evidence": [
+        "production-observations.json",
+        "manual-review.json"
+      ],
+      "standards": [
+        "V3.4.1",
+        "V3.4.2",
+        "V3.4.3",
+        "V3.4.4",
+        "V3.4.6",
+        "V12.2.1",
+        "V13.4.1",
+        "V13.4.2",
+        "WSTG-v42-CRYP-01",
+        "WSTG-v42-CLNT-07",
+        "WSTG-v42-CLNT-09"
+      ]
+    },
+    {
+      "id": "P03",
+      "area": "Deployment",
+      "purpose": "Sensitive files, source maps, debug and environment handling",
+      "method": "runtime/static/review",
+      "environment": "P/R",
+      "procedure": "Five initial public GETs plus later selected script-map HEAD; inspect server-only modules and ignored environment files.",
+      "timestamp": "2026-11-07T19:29:40.030Z",
+      "expected": "No exposed environment/Git metadata, maps or debug/secret signatures in sampled responses.",
+      "observed": ".env and .git/HEAD 404; selected map HEAD 403; sampled HTML has no stack/secret-variable signature. No public bundle-wide or authenticated debug audit.",
+      "status": "PASS",
+      "evidence": [
+        "production-observations.json",
+        "production-tls-map.json",
+        "static-analysis.json",
+        "manual-review.json"
+      ],
+      "standards": [
+        "V3.4.1",
+        "V3.4.2",
+        "V3.4.3",
+        "V3.4.4",
+        "V3.4.6",
+        "V12.2.1",
+        "V13.4.1",
+        "V13.4.2",
+        "WSTG-v42-CRYP-01",
+        "WSTG-v42-CLNT-07",
+        "WSTG-v42-CLNT-09"
+      ]
+    },
+    {
+      "id": "S01",
+      "area": "Analysis",
+      "purpose": "SAST alternative and manual confirmation",
+      "method": "static/review",
+      "environment": "R",
+      "procedure": "node security-audit/run.mjs static; manual review of 27 hashed security-sensitive files and route inventory.",
+      "timestamp": "2026-11-07T19:10:31.952Z",
+      "expected": "No confirmed unsafe injection sink in reviewed application paths.",
+      "observed": "Location-only pattern analysis of 244 tracked paths; matches manually checked. No raw SQL, dynamic-code or HTML-injection sink identified in app/source. Semgrep absent; limited alternative, not equivalent coverage.",
+      "status": "PASS",
+      "evidence": [
+        "static-analysis.json",
+        "manual-review.json",
+        "tool-availability.json"
+      ],
+      "standards": [
+        "V13.3.1",
+        "V15.2.1",
+        "WSTG-v42-INFO-06"
+      ]
+    },
+    {
+      "id": "S02",
+      "area": "Analysis",
+      "purpose": "Secret scanning and manual confirmation",
+      "method": "static/review",
+      "environment": "R",
+      "procedure": "Current tracked-file credential patterns; git log --all -p matched known configured credentials in memory.",
+      "timestamp": "2026-11-07T19:19:44.244Z",
+      "expected": "No real credential in scanned tracked content/history.",
+      "observed": "Four current candidates are localhost test URLs. Known credentials/passwords absent across 25 commits. Gitleaks absent; generic unknown historical secrets and binary contents not comprehensively scanned.",
+      "status": "PASS",
+      "evidence": [
+        "static-analysis.json",
+        "secret-history.json",
+        "tool-availability.json"
+      ],
+      "standards": [
+        "V13.3.1",
+        "V15.2.1",
+        "WSTG-v42-INFO-06"
+      ]
+    },
+    {
+      "id": "S03",
+      "area": "Analysis",
+      "purpose": "Dependency-advisory hygiene and triage",
+      "method": "static/review",
+      "environment": "R",
+      "procedure": "pnpm audit --json; node security-audit/triage.mjs; vendor-advisory and call-site review.",
+      "timestamp": "2026-11-07T19:35:48.524Z",
+      "expected": "No unresolved affected package versions/advisories.",
+      "observed": "23 package advisories reported (2 critical, 5 high, 14 moderate, 2 low). Installed versions remain flagged; manual precondition analysis excludes several current paths. Critical image alert mitigated by sharp 0.35.5. No dependency exploit confirmed; conditional warnings remain.",
+      "status": "FAIL",
+      "evidence": [
+        "pnpm-audit-raw.json",
+        "pnpm-audit-exit.json",
+        "dependency-triage.json"
+      ],
+      "standards": [
+        "V13.3.1",
+        "V15.2.1",
+        "WSTG-v42-INFO-06"
+      ]
+    },
+    {
+      "id": "R01",
+      "area": "Regression",
+      "purpose": "Existing unit and database integration suites",
+      "method": "runtime",
+      "environment": "R/L",
+      "procedure": "node security-audit/run.mjs unit; then node security-audit/run.mjs local-unit after local fix.",
+      "timestamp": "2026-11-07T19:10:59.273Z",
+      "expected": "Relevant suites succeed; unavailable data-dependent cases separately disclosed.",
+      "observed": "Original: 110 passed, 0 failed, 12 guarded skips without DB credentials. Post-fix isolated DB: 128 passed, 0 failed/skipped (includes six new parser cases). These are supporting case counts, not matrix totals.",
+      "status": "PASS",
+      "evidence": [
+        "unit-original.json",
+        "unit-results.json",
+        "unit-isolated.json",
+        "unit-isolated-results.json",
+        "body-original-results.json",
+        "body-retest-results.json",
+        "typecheck.json",
+        "lint.json"
+      ],
+      "standards": [
+        "V15.4.2",
+        "WSTG-v42-BUSL-03",
+        "WSTG-v42-BUSL-04"
+      ]
+    },
+    {
+      "id": "R02",
+      "area": "Regression",
+      "purpose": "Real HTTP/browser testing and bounded concurrency",
+      "method": "runtime",
+      "environment": "L",
+      "procedure": "HTTP baseline/retest, supplemental probes; Playwright config security-audit/playwright.config.ts.",
+      "timestamp": "2026-11-07T19:25:24.883Z",
+      "expected": "Allowed/denied behavior verified; no stress tests.",
+      "observed": "Corrected original HTTP 24/25 groups pass; post-fix 25/25. Playwright 17/17; feedback UI suites simulate storage, whereas HTTP tests use real DB. Three-way assessment/feedback and two-way registration/import concurrency. ZAP absent; targeted HTTP/browser alternative used.",
+      "status": "PASS",
+      "evidence": [
+        "http-original.json",
+        "http-retest.json",
+        "browser-execution.json",
+        "browser-results.json",
+        "file-tests.json",
+        "supplemental.json",
+        "routes.json"
+      ],
+      "standards": [
+        "V15.4.2",
+        "WSTG-v42-BUSL-03",
+        "WSTG-v42-BUSL-04"
+      ]
+    }
+  ]
+}

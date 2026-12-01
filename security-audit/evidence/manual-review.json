@@ -1,0 +1,166 @@
+{
+  "timestamp": "2026-11-07T19:35:48.569Z",
+  "method": "Source review and location-only static analysis, supported by runtime checks where referenced",
+  "files": [
+    {
+      "file": "src/auth/service.ts",
+      "sha256": "ddb92f151f7b60fa57f2b154248ca0bf78cfc4bfe3f4c73a4eb8dab7872a2031"
+    },
+    {
+      "file": "src/auth/sessions.ts",
+      "sha256": "961cad8f36ae4df3ab55001ef3ef022c6530fda02ee94a0b70dffe9c139e5730"
+    },
+    {
+      "file": "src/auth/http.ts",
+      "sha256": "ce1ea69bbdb062244e66652e077d76769cbe29ed6852ceb561a61e7da0289531"
+    },
+    {
+      "file": "src/auth/password.ts",
+      "sha256": "53daab19e7b5cceaf82bac090c571c474f470151bf7a065ec0342e8e09544770"
+    },
+    {
+      "file": "src/auth/rate-limit.ts",
+      "sha256": "49805f485404ecc9a85738c792b57a5bc28849c743d05c38c2c378ca638ddb34"
+    },
+    {
+      "file": "src/auth/request-security.ts",
+      "sha256": "04c8c97ed343ce37725b9f9d86470f3d940737530358854b6ed2235cf36ee1fe"
+    },
+    {
+      "file": "src/db/schema.ts",
+      "sha256": "6c405864b838d0b74b291e443b9ee4152f4a5d375deb0337a70bb868fa094abd"
+    },
+    {
+      "file": "src/db/pool-config.ts",
+      "sha256": "f9b8df167c57d64c0f009d2ca491a5f56b4c920e5066eccac8c25d9e40eb9671"
+    },
+    {
+      "file": "src/assessment/service.ts",
+      "sha256": "9ee4202cda7a44a0a55e8f8e715819625dc313b921a5a3ae17d4dff337e7de89"
+    },
+    {
+      "file": "src/assessment/validation.ts",
+      "sha256": "1ae300d077a7ffea51344ccaa2d247436f2142da3ac3f754aea06a73173819df"
+    },
+    {
+      "file": "src/feedback/service.ts",
+      "sha256": "9ed189076c48ac0471c52e5ff686db8c16c71df3c04e07968661ae078efb06d3"
+    },
+    {
+      "file": "src/feedback/validation.ts",
+      "sha256": "cbeabac86bbaa7dbc3f553b2c06cfb399228ab69863521b6585f0966a615868a"
+    },
+    {
+      "file": "src/admin/service.ts",
+      "sha256": "d6bfa16e9e7eb5fceb3eb1eaf606c6d2a7d71805362a68861770e11609a6e315"
+    },
+    {
+      "file": "src/admin/http.ts",
+      "sha256": "5c95a86de538ecbf1d415fc22ac9fc815c7a41de8a10f363bc16bc50f501ffb6"
+    },
+    {
+      "file": "src/admin/feedback-analytics.ts",
+      "sha256": "caf0846c2facd5d14188a0d6efba9f752f2323c24419b13be321724f59709f0f"
+    },
+    {
+      "file": "src/participants/dashboard.ts",
+      "sha256": "135a194547d3a61f14eb6f871e810fb1622cd4b70b45b815bc7164c13ec2b07b"
+    },
+    {
+      "file": "src/results/service.ts",
+      "sha256": "214aec4a0ecb08974bf7440558dc47d446b57ce18b0da498308c73f427adf36c"
+    },
+    {
+      "file": "src/import/service.ts",
+      "sha256": "98266cd452a4e590f2b08a1dfafb27f726591aaaf168e65a86250ddcdf458b52"
+    },
+    {
+      "file": "src/import/historical-csv.ts",
+      "sha256": "fe92a3eb1181343e3c3b7590bc9b3ecc25d51898970e9cb685d151509e55442e"
+    },
+    {
+      "file": "src/export/query.ts",
+      "sha256": "247c523352180e31f28661b027707c45e9e4c36ac47181b40401b57aa33ce8cb"
+    },
+    {
+      "file": "src/export/excel.ts",
+      "sha256": "e314ebbe8b847150c3aa4ea0f67419b0800de447a620e0e37aac86531a98f4d2"
+    },
+    {
+      "file": "src/export/pdf.ts",
+      "sha256": "f19fe0a527c0c970bc6e4c772946ab7f366b73a4a9ea899f5d48063215065d91"
+    },
+    {
+      "file": "src/lib/csv.ts",
+      "sha256": "bffc658856a8fe7ff29e0ed5826965aa9b0dc820ad40123b2da0b3cf4c31784d"
+    },
+    {
+      "file": "next.config.ts",
+      "sha256": "d69d0c51d834d6780cc78aff42c2f753f24a54667fd3ac2208a6f440847f196b"
+    },
+    {
+      "file": "docs/scoring-v2.md",
+      "sha256": "33d92104c5864b01454dbc57c3233a08a01dcfea1792440f2c230093d6846d26"
+    },
+    {
+      "file": "docs/deployment-and-recovery.md",
+      "sha256": "9f1436a3110ca46e234eca37f1f4d6ef2e9fed05aba7678096ceab8c6c82b9de"
+    },
+    {
+      "file": "reference/CyberAwareGaza_PRD_v2.0.txt",
+      "sha256": "61b131645224bd6b16eb8f7baad1f814592fad6060dc7706ec38c3b151348cfe"
+    }
+  ],
+  "observations": [
+    {
+      "id": "D02",
+      "expected": "User values cannot alter SQL structure",
+      "observed": "Drizzle expressions and tagged SQL parameterize user values; no sql.raw sink found in tracked source inventory. Dynamic identifiers in application queries are fixed/typed fragments. Synthetic login injection rejected; this is not exhaustive query fuzzing."
+    },
+    {
+      "id": "D04",
+      "expected": "Credentials remain server-side",
+      "observed": "server-only DB/env/auth modules; no public-prefixed credential; .env.local ignored and absent from git ls-files .env.local .env. Pattern candidates are localhost test URLs; known configured credentials absent from 25-commit history scan. Generic unknown historic secrets remain outside this limited scanner."
+    },
+    {
+      "id": "D05",
+      "expected": "No sensitive caches, SQL/credential errors or research-data logs",
+      "observed": "Owned result DTOs; export downloads private no-store. Browser pages use session reads. HTTP tests return controlled errors. Existing database-error unit test masks SQL/parameters. adminApiFailure forwards other Error messages to authenticated admins: residual diagnostic leakage warning, not reproduced with a sensitive real exception. Production logs and authenticated response caching not accessible."
+    },
+    {
+      "id": "D06",
+      "expected": "Verified backups and isolated restoration",
+      "observed": "Recovery guide recommends encrypted logical backups and isolated restore; provider schedule, retention, artifacts and keys unavailable. Packaged runtime includes pg_ctl but no pg_dump/pg_restore on inspected bin path; production backup and restoration tests BLOCKED. No backup command was run against research data."
+    },
+    {
+      "id": "I01",
+      "expected": "Match documented research contract",
+      "observed": "Eight stable scenarios/options; version-2 mapping and explicit S4 10/8/0/4 match source and tests. First-option fixture contributions 0+2+0+10+10+10+10+0=42; 52.5%, Medium. Classification <=50 High, >50 through70 Medium, >70 Low uses unrounded percentage. Scale 0–80; actual option extrema 4–80 are tested. Preserved v1/PRD and current v2 differ intentionally; independent institutional approval not verified."
+    },
+    {
+      "id": "Z06",
+      "expected": "Authenticate and authorize each Server Action",
+      "observed": "No use-server directives found; compiled manifest reports zero node/edge actions. Application mutations use Route Handlers. Action-specific access tests NOT APPLICABLE."
+    },
+    {
+      "id": "N03-command",
+      "expected": "Command-injection sink protection",
+      "observed": "No user-controlled shell or OS process execution in app/src/components. Audit tooling and controlled maintenance scripts excluded from web-sink inventory. Active command injection NOT APPLICABLE."
+    },
+    {
+      "id": "N03-filesystem",
+      "expected": "Prevent user-controlled filesystem access",
+      "observed": "CSV is parsed in memory; uploaded filename is normalized for audit display, not used as a filesystem path. PDF fonts/logo and CA certificate paths are fixed/server-configured. No user-path file read/write endpoint. Active filesystem traversal NOT APPLICABLE; malicious upload filename exercised in N05."
+    },
+    {
+      "id": "P02",
+      "expected": "HTTPS policy, content restrictions and browser isolation",
+      "observed": "Observed HSTS, X-Frame-Options DENY, nosniff, referrer and opener protections. CSP absent in next.config and observed public HTML headers, including no frame-ancestors. No credentialed permissive CORS observed; wildcard CORS on public static 404 is not evidence of private-data disclosure."
+    },
+    {
+      "id": "P03",
+      "expected": "No sensitive files, secrets or debug output on public responses",
+      "observed": "Production .env/.git/HEAD GETs 404; selected source-map HEAD denied 403; sampled HTML contains no secret-variable names or stack signatures. No exhaustive bundle/source-map enumeration or production source/commit match established."
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "timestamp": "2026-11-09T21:53:23.090Z",
+  "status": "PASS",
+  "role": {
+    "rolsuper": false,
+    "rolinherit": false,
+    "rolbypassrls": false,
+    "rolcreaterole": false,
+    "rolcreatedb": false,
+    "rolreplication": false
+  },
+  "runtimeSqlSha256": "6a1fbeb3b1f47abaa0f76b94accc979a4ff5bc44e41f074c090f87b2158e4442",
+  "checks": [
+    "No elevated attributes or inheritance",
+    "Owns no application objects",
+    {
+      "denied": "truncate participants",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "alter table participants disable row level security",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "alter table participants add column unsafe text",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "create role unsafe",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "create database unsafe",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "create table public.unsafe(id int)",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "update content_versions set label='unsafe'",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "select * from admin_audit",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "delete from admin_audit",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    {
+      "denied": "select * from scoring_revision_audit",
+      "status": "PASS",
+      "sqlstate": "42501"
+    },
+    "TRUNCATE/MAINTAIN/REFERENCES/TRIGGER absent on all 19 tables",
+    "Every added policy is scoped only to trusted cag_runtime"
+  ],
+  "tablePrivileges": [
+    {
+      "relname": "consents",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "content_versions",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "assessment_draft_answers",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "assessment_feedback",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "accounts",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "assessment_attempts",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "import_batches",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "admin_audit",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "counters",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "import_rows",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "options",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "participants",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "rate_limits",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "responses",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "rubric_entries",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "rubric_versions",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "scenarios",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "scoring_revision_audit",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    },
+    {
+      "relname": "sessions",
+      "truncate": false,
+      "maintain": false,
+      "references": false,
+      "trigger": false
+    }
+  ],
+  "policies": [
+    {
+      "tablename": "accounts",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "accounts",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "accounts",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "accounts",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "admin_audit",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "assessment_attempts",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "assessment_attempts",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "assessment_attempts",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "assessment_attempts",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "assessment_draft_answers",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "assessment_draft_answers",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "assessment_draft_answers",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "assessment_draft_answers",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "assessment_feedback",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "assessment_feedback",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "consents",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "consents",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "consents",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "content_versions",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "counters",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "counters",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "counters",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "import_batches",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "import_batches",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "import_batches",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "import_rows",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "import_rows",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "import_rows",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "options",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "participants",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "participants",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "participants",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "participants",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "rate_limits",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "rate_limits",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "rate_limits",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "rate_limits",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    },
+    {
+      "tablename": "responses",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "responses",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "responses",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "rubric_entries",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "rubric_versions",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "scenarios",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "cag_runtime_delete",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "DELETE"
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "cag_runtime_insert",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "INSERT"
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "cag_runtime_select",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "SELECT"
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "cag_runtime_update",
+      "roles": [
+        "cag_runtime"
+      ],
+      "cmd": "UPDATE"
+    }
+  ]
+}

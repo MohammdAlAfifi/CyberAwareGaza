@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-11-09T21:56:50.904Z",
+  "Files": 7949,
+  "Unencrypted": 1285,
+  "backupArchivesAlwaysAesEncrypted": true,
+  "reason": "Native PostgreSQL file creation did not uniformly inherit EFS; parent ACL remained restricted."
+}

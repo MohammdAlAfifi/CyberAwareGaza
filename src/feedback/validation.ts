@@ -1,13 +1,8 @@
 import { z } from "zod";
 
-export const FEEDBACK_COMMENT_LIMIT = 2000;
-export const ratingFields = [
-  "navigationRating",
-  "scenarioClarityRating",
-  "interactionRating",
-  "readabilityRating",
-  "satisfactionRating",
-] as const;
+import { FEEDBACK_COMMENT_LIMIT } from "./constants";
+
+export { FEEDBACK_COMMENT_LIMIT, ratingFields } from "./constants";
 
 const rating = z.number().int().min(1).max(5);
 

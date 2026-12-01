@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-09T20:35:20.492Z",
+  "remoteUsed": false,
+  "database": "cyberaware_restore_snapshot",
+  "port": 54921,
+  "restoreDirectory": "D:/CyberGaza_Backups/2026-11-09T20-32-48-120Z/restore",
+  "encryptedAtRest": "Windows EFS; inherited restricted ACL",
+  "snapshotTime": "2026-11-09T20:32:53.929Z",
+  "identity": {
+    "name": "cyberaware_restore_snapshot",
+    "port": 54921,
+    "address": "127.0.0.1/32"
+  },
+  "pgRestoreExitCode": 1,
+  "status": "FAIL",
+  "reason": "pg_restore: error: could not execute query: ERROR:  schema \"public\" already exists\r\nCommand was: CREATE SCHEMA public;\r\n\r\n\r\n",
+  "clusterStopped": true
+}

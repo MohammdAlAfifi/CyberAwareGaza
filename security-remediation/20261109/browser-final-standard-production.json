@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-09T21:46:58.972Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config=security-remediation/20261109/playwright.config.ts",
+    "--reporter=json"
+  ],
+  "cwd": "D:\\CyberGaza",
+  "exitCode": 0
+}

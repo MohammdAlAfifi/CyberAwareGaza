@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import { spawn,execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+const exec=promisify(execFile),root=process.cwd(),out='security-remediation/20261109';
+const tracked=(await exec('git',['ls-files','-z'])).stdout.split('\0').filter(p=>p!=='next-env.d.ts'&&/\.(?:[cm]?js|[cm]?ts|jsx|tsx)$/.test(p));
+const added=['app/(entry)/layout.tsx','app/(entry)/page.tsx','proxy.ts','src/security/csp.ts','src/security/csp.test.ts','src/auth/http.test.ts','src/auth/http-boundary.test.ts','src/feedback/constants.ts'];
+const files=[];for(const p of new Set([...tracked,...added]))if(await fs.access(p).then(()=>true,()=>false))files.push(p);
+const env={...process.env};for(const k of Object.keys(env))if(/DATABASE|SUPABASE|SESSION_SECRET|PHASE\d/.test(k))delete env[k];
+const log=await fs.open(out+'/lint-project.txt','w');const args=['node_modules/eslint/bin/eslint.js',...files,'--max-warnings=0'];
+const child=spawn(process.execPath,args,{cwd:root,env,windowsHide:true,stdio:['ignore',log.fd,log.fd]});const code=await new Promise(r=>child.on('exit',r));await log.close();
+await fs.writeFile(out+'/lint-project.json',JSON.stringify({timestamp:new Date().toISOString(),scope:'All tracked JavaScript/TypeScript sources/configs/scripts/e2e, plus new application files. Generated evidence and ignored lab copies excluded.',files,exitCode:code},null,2));console.log({files:files.length,exitCode:code});process.exitCode=code;

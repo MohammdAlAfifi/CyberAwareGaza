@@ -1,0 +1,1725 @@
+
+ Setting the directory D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore to encrypt new files [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\base\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\base\1\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\base\16384\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\base\4\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\base\5\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\global\
+
+1214                [OK]
+2846                [OK]
+2964                [OK]
+2966                [OK]
+3592                [OK]
+4060                [OK]
+4177                [OK]
+4183                [OK]
+4185                [OK]
+6000                [OK]
+6100                [OK]
+6243                [OK]
+6244                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_commit_ts\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_dynshmem\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_logical\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_logical\mappings\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_logical\snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_multixact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_multixact\members\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_multixact\offsets\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_notify\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_replslot\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_serial\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_stat\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_stat_tmp\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_subtrans\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_tblspc\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_twophase\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_wal\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_wal\archive_status\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_wal\summaries\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg\pg_xact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\base\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\base\1\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\base\16384\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+16470               [OK]
+16498               [OK]
+16512               [OK]
+16567               [OK]
+16632               [OK]
+16643               [OK]
+16657               [OK]
+16708               [OK]
+16736               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\base\4\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\base\5\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\global\
+
+2846                [OK]
+2964                [OK]
+2966                [OK]
+3592                [OK]
+4060                [OK]
+4177                [OK]
+4183                [OK]
+4185                [OK]
+6000                [OK]
+6100                [OK]
+6243                [OK]
+6244                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_commit_ts\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_dynshmem\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_logical\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_logical\mappings\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_logical\snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_multixact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_multixact\members\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_multixact\offsets\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_notify\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_replslot\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_serial\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_stat\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_stat_tmp\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_subtrans\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_tblspc\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_twophase\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_wal\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_wal\archive_status\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_wal\summaries\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt2\pg_xact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\base\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\base\1\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\base\16384\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+16470               [OK]
+16498               [OK]
+16512               [OK]
+16567               [OK]
+16632               [OK]
+16643               [OK]
+16657               [OK]
+16708               [OK]
+16736               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\base\17007\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+17078               [OK]
+17106               [OK]
+17120               [OK]
+17175               [OK]
+17240               [OK]
+17251               [OK]
+17265               [OK]
+17316               [OK]
+17344               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\base\4\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\base\5\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\global\
+
+2846                [OK]
+2964                [OK]
+2966                [OK]
+3592                [OK]
+4060                [OK]
+4177                [OK]
+4183                [OK]
+4185                [OK]
+6000                [OK]
+6100                [OK]
+6243                [OK]
+6244                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_commit_ts\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_dynshmem\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_logical\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_logical\mappings\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_logical\snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_multixact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_multixact\members\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_multixact\offsets\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_notify\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_replslot\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_serial\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_stat\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_stat_tmp\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_subtrans\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_tblspc\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_twophase\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_wal\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_wal\archive_status\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_wal\summaries\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt3\pg_xact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\base\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\base\1\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\base\16384\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+16470               [OK]
+16498               [OK]
+16512               [OK]
+16567               [OK]
+16632               [OK]
+16643               [OK]
+16657               [OK]
+16708               [OK]
+16736               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\base\17007\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+17078               [OK]
+17106               [OK]
+17120               [OK]
+17175               [OK]
+17240               [OK]
+17251               [OK]
+17265               [OK]
+17316               [OK]
+17344               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\base\4\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\base\5\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\global\
+
+2846                [OK]
+2964                [OK]
+2966                [OK]
+3592                [OK]
+4060                [OK]
+4177                [OK]
+4183                [OK]
+4185                [OK]
+6000                [OK]
+6100                [OK]
+6243                [OK]
+6244                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_commit_ts\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_dynshmem\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_logical\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_logical\mappings\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_logical\snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_multixact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_multixact\members\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_multixact\offsets\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_notify\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_replslot\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_serial\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_stat\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_stat_tmp\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_subtrans\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_tblspc\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_twophase\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_wal\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_wal\archive_status\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_wal\summaries\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-attempt4\pg_xact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\base\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\base\1\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\base\16384\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+16470               [OK]
+16498               [OK]
+16512               [OK]
+16567               [OK]
+16632               [OK]
+16643               [OK]
+16657               [OK]
+16708               [OK]
+16736               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\base\17007\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+17078               [OK]
+17106               [OK]
+17120               [OK]
+17175               [OK]
+17240               [OK]
+17251               [OK]
+17265               [OK]
+17316               [OK]
+17344               [OK]
+2328                [OK]
+2336                [OK]
+2611                [OK]
+2613                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\base\4\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\base\5\
+
+1417                [OK]
+1418                [OK]
+14999               [OK]
+15004               [OK]
+15009               [OK]
+15014               [OK]
+2224                [OK]
+2328                [OK]
+2336                [OK]
+2604                [OK]
+2611                [OK]
+2613                [OK]
+2620                [OK]
+2830                [OK]
+2832                [OK]
+2834                [OK]
+2995                [OK]
+3118                [OK]
+3256                [OK]
+3350                [OK]
+3381                [OK]
+3429                [OK]
+3430                [OK]
+3439                [OK]
+3466                [OK]
+3501                [OK]
+3576                [OK]
+3596                [OK]
+3598                [OK]
+4143                [OK]
+4145                [OK]
+4147                [OK]
+4149                [OK]
+4151                [OK]
+4153                [OK]
+4155                [OK]
+4157                [OK]
+4159                [OK]
+4163                [OK]
+4165                [OK]
+4167                [OK]
+4169                [OK]
+4171                [OK]
+4173                [OK]
+6102                [OK]
+6104                [OK]
+6106                [OK]
+6175                [OK]
+6228                [OK]
+6237                [OK]
+6351                [OK]
+826                 [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\global\
+
+2846                [OK]
+2964                [OK]
+2966                [OK]
+3592                [OK]
+4060                [OK]
+4177                [OK]
+4183                [OK]
+4185                [OK]
+6000                [OK]
+6100                [OK]
+6243                [OK]
+6244                [OK]
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_commit_ts\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_dynshmem\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_logical\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_logical\mappings\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_logical\snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_multixact\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_multixact\members\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_multixact\offsets\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_notify\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_replslot\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_serial\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_snapshots\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_stat\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_stat_tmp\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_subtrans\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_tblspc\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_twophase\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_wal\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_wal\archive_status\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_wal\summaries\
+
+
+ Encrypting files in D:\CyberGaza_Backups\2026-11-09T20-32-48-120Z\restore\pg-final\pg_xact\
+
+
+1286 file(s) [or directorie(s)] within 145 directorie(s) were encrypted.
+
+Converting files from plaintext to ciphertext may leave sections of old
+plaintext on the disk volume(s). It is recommended to use command
+CIPHER /W:directory to clean up the disk after all converting is done.

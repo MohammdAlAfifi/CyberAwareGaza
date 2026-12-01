@@ -1,0 +1,270 @@
+{
+  "timestamp": "2026-11-07T19:31:59.562Z",
+  "command": "node security-audit/route-tests.mjs",
+  "routes": [
+    {
+      "file": "app/api/admin/exports/[kind]/route.ts",
+      "route": "/api/admin/exports/participants",
+      "methods": [
+        "GET"
+      ],
+      "mutationOriginGuard": false
+    },
+    {
+      "file": "app/api/admin/imports/confirm/route.ts",
+      "route": "/api/admin/imports/confirm",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/admin/imports/preview/route.ts",
+      "route": "/api/admin/imports/preview",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/admin/imports/[batchId]/diagnostics/route.ts",
+      "route": "/api/admin/imports/00000000-0000-4000-8000-000000000099/diagnostics",
+      "methods": [
+        "GET"
+      ],
+      "mutationOriginGuard": false
+    },
+    {
+      "file": "app/api/admin/participants/[participantId]/route.ts",
+      "route": "/api/admin/participants/00000000-0000-4000-8000-000000000099",
+      "methods": [
+        "DELETE"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/assessment/consent/route.ts",
+      "route": "/api/assessment/consent",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/assessment/feedback/route.ts",
+      "route": "/api/assessment/feedback",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/assessment/progress/route.ts",
+      "route": "/api/assessment/progress",
+      "methods": [
+        "PATCH"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/assessment/submit/route.ts",
+      "route": "/api/assessment/submit",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/auth/admin-login/route.ts",
+      "route": "/api/auth/admin-login",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/auth/admin-password/route.ts",
+      "route": "/api/auth/admin-password",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/auth/anonymous/route.ts",
+      "route": "/api/auth/anonymous",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/auth/login/route.ts",
+      "route": "/api/auth/login",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/auth/logout/route.ts",
+      "route": "/api/auth/logout",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/auth/signup/route.ts",
+      "route": "/api/auth/signup",
+      "methods": [
+        "POST"
+      ],
+      "mutationOriginGuard": true
+    },
+    {
+      "file": "app/api/participants/[publicCode]/route.ts",
+      "route": "/api/participants/CAG-9999",
+      "methods": [
+        "GET"
+      ],
+      "mutationOriginGuard": false
+    }
+  ],
+  "observations": [
+    {
+      "timestamp": "2026-11-07T19:31:48.177Z",
+      "route": "/api/admin/imports/confirm",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:48.340Z",
+      "route": "/api/admin/imports/preview",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:48.420Z",
+      "route": "/api/admin/participants/00000000-0000-4000-8000-000000000099",
+      "method": "DELETE",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:48.471Z",
+      "route": "/api/assessment/consent",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:48.506Z",
+      "route": "/api/assessment/feedback",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:51.186Z",
+      "route": "/api/assessment/progress",
+      "method": "PATCH",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:51.571Z",
+      "route": "/api/assessment/submit",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:51.955Z",
+      "route": "/api/auth/admin-login",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:52.935Z",
+      "route": "/api/auth/admin-password",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:54.042Z",
+      "route": "/api/auth/anonymous",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:55.350Z",
+      "route": "/api/auth/login",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:56.630Z",
+      "route": "/api/auth/logout",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:57.369Z",
+      "route": "/api/auth/signup",
+      "method": "POST",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "timestamp": "2026-11-07T19:31:58.860Z",
+      "route": "/api/auth/admin-password",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    }
+  ],
+  "serverActions": {
+    "nodeActions": 0,
+    "edgeActions": 0,
+    "policy": "Encryption key deliberately omitted"
+  },
+  "registrationEnumeration": {
+    "expected": "Existing versus available usernames should not be distinguishable under ASVS V6.3.8",
+    "observations": [
+      {
+        "timestamp": "2026-11-07T19:31:59.506Z",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "timestamp": "2026-11-07T19:31:59.562Z",
+        "status": 409,
+        "code": "signup_unavailable",
+        "ok": false
+      }
+    ],
+    "status": "FAIL"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-07T19:33:15.146Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/eslint/bin/eslint.js",
+    "src/auth/http.ts",
+    "src/auth/http.test.ts",
+    "--max-warnings=0"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": ""
+}

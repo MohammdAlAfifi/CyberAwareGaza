@@ -1,0 +1,1612 @@
+{
+  "phase": "enforcement-production",
+  "command": "node security-audit/http-tests.mjs enforcement-production",
+  "isolation": {
+    "name": "remediation_synthetic",
+    "port": 54919
+  },
+  "checks": [
+    {
+      "id": "A01",
+      "purpose": "Registration rejects role injection and malformed/short credentials; accepts independent English/Arabic participants",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:45.728Z",
+      "expected": "400 without account insertion; valid registration 200",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:45.892Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 400,
+          "durationMs": 161,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:45.900Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 400,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:45.985Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 200,
+          "durationMs": 85,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.016Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 200,
+          "durationMs": 31,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "purpose": "Duplicate and two-way concurrent usernames",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.017Z",
+      "expected": "409 duplicate; concurrency creates exactly one account",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.045Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 409,
+          "durationMs": 28,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "signup_unavailable",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.079Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 409,
+          "durationMs": 34,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "signup_unavailable",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.081Z",
+          "method": "POST",
+          "route": "/api/auth/signup",
+          "status": 200,
+          "durationMs": 35,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "purpose": "Persisted password hash uses reviewed Argon2id parameters and verifies correctly",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.082Z",
+      "expected": "Argon2id m=19456,t=2,p=1; no plaintext",
+      "observed": "Hash scheme/parameters and verification asserted; hash never recorded",
+      "status": "PASS",
+      "requests": []
+    },
+    {
+      "id": "A04",
+      "purpose": "Existing/absent account errors and participant at admin login",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.121Z",
+      "expected": "Identical generic 401 failures",
+      "observed": "Generic responses equal; statistical timing enumeration was not established",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.154Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 33,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.176Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 22,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.208Z",
+          "method": "POST",
+          "route": "/api/auth/admin-login",
+          "status": 401,
+          "durationMs": 32,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "purpose": "Bounded same-account limiter and legitimate recovery",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.208Z",
+      "expected": "First ten failed logins 401; eleventh 429; valid login works after synthetic limiter reset",
+      "observed": "11 sequential attempts, no stress/load test",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.229Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 19,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.249Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 20,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.268Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 19,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.288Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 20,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.308Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 20,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.328Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 20,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.346Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 18,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.366Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 20,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.385Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 19,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.404Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 401,
+          "durationMs": 19,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.409Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 429,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "rate_limited",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.441Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 200,
+          "durationMs": 31,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "purpose": "Login rotates and revokes the presented session",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.441Z",
+      "expected": "New token differs; old session revoked",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.467Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 200,
+          "durationMs": 26,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "purpose": "Cookie flags and independent anonymous sessions",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.470Z",
+      "expected": "HttpOnly; SameSite=Lax; Path=/; anonymous has no Expires; production Secure reviewed separately",
+      "observed": "Local HTTP dev cookie flags verified. Secure on production is source/unit verification only.",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.480Z",
+          "method": "POST",
+          "route": "/api/auth/anonymous",
+          "status": 200,
+          "durationMs": 10,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.488Z",
+          "method": "POST",
+          "route": "/api/auth/anonymous",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Z01",
+      "purpose": "Direct unauthenticated page/API access for every route family",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.489Z",
+      "expected": "Protected pages redirect; all administrative APIs deny before mutation",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.586Z",
+          "method": "GET",
+          "route": "/en/admin",
+          "status": 307,
+          "durationMs": 92,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.606Z",
+          "method": "GET",
+          "route": "/en/admin/participants",
+          "status": 307,
+          "durationMs": 20,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.624Z",
+          "method": "GET",
+          "route": "/en/admin/assessments",
+          "status": 307,
+          "durationMs": 18,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.644Z",
+          "method": "GET",
+          "route": "/en/admin/scenario-analytics",
+          "status": 307,
+          "durationMs": 20,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.658Z",
+          "method": "GET",
+          "route": "/en/admin/feedbacks",
+          "status": 307,
+          "durationMs": 14,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.670Z",
+          "method": "GET",
+          "route": "/en/admin/import-export",
+          "status": 307,
+          "durationMs": 12,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.684Z",
+          "method": "GET",
+          "route": "/en/admin/settings",
+          "status": 307,
+          "durationMs": 14,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.700Z",
+          "method": "GET",
+          "route": "/en/home",
+          "status": 307,
+          "durationMs": 16,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.713Z",
+          "method": "GET",
+          "route": "/en/assessment",
+          "status": 307,
+          "durationMs": 13,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.729Z",
+          "method": "GET",
+          "route": "/en/results/572f7a18-228f-44fb-8878-fe0dfe696190",
+          "status": 307,
+          "durationMs": 16,
+          "location": "/en/login",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.874Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participants",
+          "status": 401,
+          "durationMs": 145,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.880Z",
+          "method": "GET",
+          "route": "/api/admin/exports/assessments",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.882Z",
+          "method": "GET",
+          "route": "/api/admin/exports/risk-distribution",
+          "status": 401,
+          "durationMs": 2,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.885Z",
+          "method": "GET",
+          "route": "/api/admin/exports/scenario-analytics",
+          "status": 401,
+          "durationMs": 3,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.888Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participant-responses",
+          "status": 401,
+          "durationMs": 3,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.893Z",
+          "method": "GET",
+          "route": "/api/participants/CAG-9999",
+          "status": 401,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.898Z",
+          "method": "GET",
+          "route": "/api/admin/imports/572f7a18-228f-44fb-8878-fe0dfe696190/diagnostics",
+          "status": 401,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.904Z",
+          "method": "POST",
+          "route": "/api/admin/imports/preview",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.911Z",
+          "method": "POST",
+          "route": "/api/admin/imports/confirm",
+          "status": 401,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.916Z",
+          "method": "DELETE",
+          "route": "/api/admin/participants/572f7a18-228f-44fb-8878-fe0dfe696190",
+          "status": 401,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.924Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 401,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.930Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.936Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.942Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "purpose": "Incomplete attempts and cross-user answer writes",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.943Z",
+      "expected": "Incomplete 400; foreign attempt write denied; no unauthorized change",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:46.969Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 200,
+          "durationMs": 26,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.977Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.989Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 400,
+          "durationMs": 11,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "incomplete_answers",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:46.996Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 404,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "attempt_not_found",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "purpose": "Each scenario accepts only an option from that scenario",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:46.997Z",
+      "expected": "Cross-scenario identifier 400; exactly eight valid drafts",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.007Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 400,
+          "durationMs": 10,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.015Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.023Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.031Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.039Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.046Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.056Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 10,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.065Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 9,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.072Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 200,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "purpose": "Three-way concurrent finalization followed by replay",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.074Z",
+      "expected": "All 200; eight persisted responses and single completion",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.100Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 200,
+          "durationMs": 26,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.103Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 200,
+          "durationMs": 28,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.106Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 200,
+          "durationMs": 31,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.115Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 200,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "purpose": "Client score/role fields cannot replace server-calculated values",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.115Z",
+      "expected": "Client 999/high/admin ignored; server score remains 42 and medium",
+      "observed": "Unknown submit fields stripped by schema; score derived from stored options, not request.",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.123Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "Z02",
+      "purpose": "Registered result/history/feedback ownership and identifier tampering",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.124Z",
+      "expected": "Owner result 200; foreign result 404; cross-user submissions cannot modify completion",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.184Z",
+          "method": "GET",
+          "route": "/en/results/fd2bb2eb-6e4d-4f68-ae44-afb62c065780",
+          "status": 200,
+          "durationMs": 60,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.201Z",
+          "method": "GET",
+          "route": "/en/results/fd2bb2eb-6e4d-4f68-ae44-afb62c065780",
+          "status": 404,
+          "durationMs": 17,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.209Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 403,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "consent_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.226Z",
+          "method": "GET",
+          "route": "/en/home",
+          "status": 200,
+          "durationMs": 17,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.236Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 404,
+          "durationMs": 10,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "attempt_not_found",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "Z03",
+      "purpose": "Two anonymous sessions cannot share assessment state",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.238Z",
+      "expected": "Independent attempts; foreign writes denied without changing drafts",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.251Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 200,
+          "durationMs": 13,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.259Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 200,
+          "durationMs": 8,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.266Z",
+          "method": "PATCH",
+          "route": "/api/assessment/progress",
+          "status": 404,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "attempt_not_found",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "purpose": "Feedback validates all rating bounds, consent and optional fields; skipping leaves assessment valid",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.266Z",
+      "expected": "Invalid ratings/consent 400; skip creates no feedback",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.274Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 400,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.279Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 400,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.284Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 400,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.289Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 400,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.295Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 400,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.300Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 400,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "purpose": "Concurrent feedback and replays preserve the original response",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.300Z",
+      "expected": "Three parallel submissions yield one feedback record; scores unchanged",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.319Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 200,
+          "durationMs": 18,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.323Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 200,
+          "durationMs": 22,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.326Z",
+          "method": "POST",
+          "route": "/api/assessment/feedback",
+          "status": 200,
+          "durationMs": 25,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "purpose": "CSRF rejects absent, unrelated, suffix-spoofed and null origins",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.328Z",
+      "expected": "403 before mutation; exact configured origin succeeds elsewhere",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.332Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 403,
+          "durationMs": 4,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "forbidden",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.335Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 403,
+          "durationMs": 3,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "forbidden",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.338Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 403,
+          "durationMs": 3,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "forbidden",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.341Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 403,
+          "durationMs": 3,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "forbidden",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "purpose": "JSON media type, malformed input and streamed byte limit",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.341Z",
+      "expected": "415 for text/plain; 400 malformed; 413 above 64 KiB",
+      "observed": {
+        "statuses": [
+          415,
+          400,
+          413
+        ]
+      },
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.345Z",
+          "method": "POST",
+          "route": "/api/assessment/submit",
+          "status": 415,
+          "durationMs": 3,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.347Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 400,
+          "durationMs": 2,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.352Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 413,
+          "durationMs": 5,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "purpose": "Expired session rejection using isolated timestamps",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.352Z",
+      "expected": "Expired token denied; fixed expiry not extended by access",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.359Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 401,
+          "durationMs": 4,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.378Z",
+          "method": "GET",
+          "route": "/en/home",
+          "status": 200,
+          "durationMs": 18,
+          "location": null,
+          "cacheControl": "private, no-store"
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "purpose": "Logout revokes a registered token and expires cookie",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.378Z",
+      "expected": "200 logout; old token rejected",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.389Z",
+          "method": "POST",
+          "route": "/api/auth/logout",
+          "status": 200,
+          "durationMs": 10,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.396Z",
+          "method": "POST",
+          "route": "/api/assessment/consent",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "purpose": "Existing administrator forced password change and older-session revocation",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.396Z",
+      "expected": "Bootstrap restricted; wrong/reused password denied; valid change rotates all sessions",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.462Z",
+          "method": "POST",
+          "route": "/api/auth/admin-login",
+          "status": 200,
+          "durationMs": 39,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.468Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participants",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.488Z",
+          "method": "GET",
+          "route": "/en/admin",
+          "status": 307,
+          "durationMs": 20,
+          "location": "/en/admin/settings?required=1",
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.535Z",
+          "method": "POST",
+          "route": "/api/auth/admin-password",
+          "status": 401,
+          "durationMs": 47,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_credentials",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.592Z",
+          "method": "POST",
+          "route": "/api/auth/admin-password",
+          "status": 400,
+          "durationMs": 57,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.686Z",
+          "method": "POST",
+          "route": "/api/auth/admin-password",
+          "status": 200,
+          "durationMs": 94,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.692Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participants",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.740Z",
+          "method": "GET",
+          "route": "/en/admin",
+          "status": 200,
+          "durationMs": 48,
+          "location": null,
+          "cacheControl": "private, no-store"
+        }
+      ]
+    },
+    {
+      "id": "Z04",
+      "purpose": "Admin operations allowed while registered and anonymous callers denied",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.740Z",
+      "expected": "Admin pages 200; participant/anonymous API 401; denied deletes preserve rows",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.770Z",
+          "method": "GET",
+          "route": "/en/admin/participants",
+          "status": 200,
+          "durationMs": 30,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.796Z",
+          "method": "GET",
+          "route": "/en/admin/assessments",
+          "status": 200,
+          "durationMs": 26,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.834Z",
+          "method": "GET",
+          "route": "/en/admin/scenario-analytics",
+          "status": 200,
+          "durationMs": 38,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.868Z",
+          "method": "GET",
+          "route": "/en/admin/feedbacks",
+          "status": 200,
+          "durationMs": 34,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.897Z",
+          "method": "GET",
+          "route": "/en/admin/import-export",
+          "status": 200,
+          "durationMs": 29,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.915Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participants",
+          "status": 401,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.922Z",
+          "method": "POST",
+          "route": "/api/admin/imports/preview",
+          "status": 401,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.928Z",
+          "method": "POST",
+          "route": "/api/admin/imports/confirm",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.934Z",
+          "method": "DELETE",
+          "route": "/api/admin/participants/7e2fe9b7-be7b-4f2b-83bf-876eb73832c0",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.942Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participants",
+          "status": 401,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.949Z",
+          "method": "POST",
+          "route": "/api/admin/imports/preview",
+          "status": 401,
+          "durationMs": 7,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.958Z",
+          "method": "POST",
+          "route": "/api/admin/imports/confirm",
+          "status": 401,
+          "durationMs": 9,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        },
+        {
+          "timestamp": "2026-11-09T20:59:47.964Z",
+          "method": "DELETE",
+          "route": "/api/admin/participants/7e2fe9b7-be7b-4f2b-83bf-876eb73832c0",
+          "status": 401,
+          "durationMs": 6,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "session_required",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "purpose": "Stored comments render escaped in admin analytics and scores/counts remain independent",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.965Z",
+      "expected": "HTML encoded; count=1; assessment still 42",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:47.996Z",
+          "method": "GET",
+          "route": "/en/admin/feedbacks",
+          "status": 200,
+          "durationMs": 31,
+          "location": null,
+          "cacheControl": "private, no-store"
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "purpose": "Stored display-name XSS and SQL payloads are encoded/parameterized",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:47.998Z",
+      "expected": "Display name escaped; injected username fails validation; tables unchanged",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:48.017Z",
+          "method": "GET",
+          "route": "/en/home",
+          "status": 200,
+          "durationMs": 19,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:48.022Z",
+          "method": "POST",
+          "route": "/api/auth/login",
+          "status": 400,
+          "durationMs": 4,
+          "location": null,
+          "cacheControl": null,
+          "responseCode": "invalid_input",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "Z05",
+      "purpose": "All exports restricted and valid formats use private no-store; synthetic admin deletion works",
+      "method": "runtime",
+      "environment": "isolated loopback Next.js production server + PostgreSQL 18.6 synthetic DB",
+      "timestamp": "2026-11-09T20:59:48.023Z",
+      "expected": "Admin CSV/XLSX/PDF 200; no credentials; delete removes synthetic participant only",
+      "observed": "Assertions satisfied",
+      "status": "PASS",
+      "requests": [
+        {
+          "timestamp": "2026-11-09T20:59:48.036Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participants",
+          "status": 200,
+          "durationMs": 13,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:48.055Z",
+          "method": "GET",
+          "route": "/api/admin/exports/assessments",
+          "status": 200,
+          "durationMs": 19,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:48.071Z",
+          "method": "GET",
+          "route": "/api/admin/exports/risk-distribution",
+          "status": 200,
+          "durationMs": 16,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:48.085Z",
+          "method": "GET",
+          "route": "/api/admin/exports/scenario-analytics",
+          "status": 200,
+          "durationMs": 14,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:48.175Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participant-responses?format=xlsx",
+          "status": 200,
+          "durationMs": 90,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:49.496Z",
+          "method": "GET",
+          "route": "/api/admin/exports/participant-responses?format=pdf",
+          "status": 200,
+          "durationMs": 1321,
+          "location": null,
+          "cacheControl": "private, no-store"
+        },
+        {
+          "timestamp": "2026-11-09T20:59:49.895Z",
+          "method": "DELETE",
+          "route": "/api/admin/participants/23a4dc35-e868-46fa-97cf-bd60b92fda39",
+          "status": 200,
+          "durationMs": 398,
+          "location": null,
+          "cacheControl": null,
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

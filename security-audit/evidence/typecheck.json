@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-07T19:24:49.242Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": ""
+}

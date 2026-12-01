@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-07T19:33:14.128Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/auth/http.test.ts",
+    "--reporter=json",
+    "--outputFile=security-audit/evidence/body-retest-results.json"
+  ],
+  "exitCode": 0,
+  "stdout": "JSON report written to D:/CyberGaza/security-audit/evidence/body-retest-results.json\n",
+  "stderr": ""
+}

@@ -13,8 +13,8 @@ const pool =
   globalForDb.cyberAwareDbPool ??
   new Pool(buildRuntimePoolConfig(env.DATABASE_URL, env.SUPABASE_CA_CERT_PATH));
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.cyberAwareDbPool = pool;
-}
+// Production bundlers can load separate server-component and route-handler
+// module graphs. Reuse one pool across both graphs in the same warm process.
+globalForDb.cyberAwareDbPool = pool;
 
 export const db = drizzle({ client: pool, schema });

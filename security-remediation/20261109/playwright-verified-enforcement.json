@@ -1,0 +1,1686 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\CyberGaza\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=security-remediation/20261109/playwright.config.ts",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\CyberGaza\\security-remediation\\20261109\\playwright.config.ts",
+    "rootDir": "D:/CyberGaza/tmp/remediation-20261109b/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CyberGaza/tmp/remediation-20261109b/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/CyberGaza/tmp/remediation-20261109b/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "admin-feedback.spec.ts",
+      "file": "admin-feedback.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "en: rating distributions, real shared shell, mobile and desktop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1788,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:16.129Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-d9d93002f08747ffd3e9",
+          "file": "admin-feedback.spec.ts",
+          "line": 218,
+          "column": 7
+        },
+        {
+          "title": "en: empty and database-error states remain distinct",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 982,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:18.370Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-e8f199bdaf5071aa11bd",
+          "file": "admin-feedback.spec.ts",
+          "line": 263,
+          "column": 7
+        },
+        {
+          "title": "en: dashboard card, existing metric values, and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2250,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:19.374Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-31d0963b9ff1504e262b",
+          "file": "admin-feedback.spec.ts",
+          "line": 281,
+          "column": 7
+        },
+        {
+          "title": "ar: rating distributions, real shared shell, mobile and desktop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1738,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:21.652Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-7e517b1968dbb3a7a0a3",
+          "file": "admin-feedback.spec.ts",
+          "line": 218,
+          "column": 7
+        },
+        {
+          "title": "ar: empty and database-error states remain distinct",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:23.417Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-23dedd0aad377cd9e723",
+          "file": "admin-feedback.spec.ts",
+          "line": 263,
+          "column": 7
+        },
+        {
+          "title": "ar: dashboard card, existing metric values, and navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:24.271Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-dae969743fb938febd32",
+          "file": "admin-feedback.spec.ts",
+          "line": 281,
+          "column": 7
+        },
+        {
+          "title": "the real feedback route redirects a sessionless request to login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:25.348Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08ef7b4eebb3dc7042de-c2458b684851dbca314d",
+          "file": "admin-feedback.spec.ts",
+          "line": 338,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "assessment-feedback.spec.ts",
+      "file": "assessment-feedback.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "en: desktop and mobile layout, scale, and RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 490,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:25.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-774b577e734547989f33",
+          "file": "assessment-feedback.spec.ts",
+          "line": 122,
+          "column": 7
+        },
+        {
+          "title": "en: Skip and existing Return work with a completely empty survey",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:26.317Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-d7b1fe6c16b2a1c21f9c",
+          "file": "assessment-feedback.spec.ts",
+          "line": 159,
+          "column": 7
+        },
+        {
+          "title": "en: validation, save failure, retained answers, retry, and refresh success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 964,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:26.735Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-5770e8ba9fdc3e177459",
+          "file": "assessment-feedback.spec.ts",
+          "line": 179,
+          "column": 7
+        },
+        {
+          "title": "en: in-flight clicks cannot create duplicate requests and Skip stays usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:27.708Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-af084f9bc4f09982126f",
+          "file": "assessment-feedback.spec.ts",
+          "line": 250,
+          "column": 7
+        },
+        {
+          "title": "ar: desktop and mobile layout, scale, and RTL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 494,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:28.293Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-d1cc2c0d8c4a45196cd8",
+          "file": "assessment-feedback.spec.ts",
+          "line": 122,
+          "column": 7
+        },
+        {
+          "title": "ar: Skip and existing Return work with a completely empty survey",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:28.796Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-a4cb9fb23d4b09012ccd",
+          "file": "assessment-feedback.spec.ts",
+          "line": 159,
+          "column": 7
+        },
+        {
+          "title": "ar: validation, save failure, retained answers, retry, and refresh success",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1039,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:29.237Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-e0a5fec0d55675b0ec3b",
+          "file": "assessment-feedback.spec.ts",
+          "line": 179,
+          "column": 7
+        },
+        {
+          "title": "ar: in-flight clicks cannot create duplicate requests and Skip stays usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:30.285Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9057f842e9300a39c354-0db0ef7a74cdda7138a0",
+          "file": "assessment-feedback.spec.ts",
+          "line": 250,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "foundation.spec.ts",
+      "file": "foundation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "English landing route exposes the product shell",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 494,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:30.852Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b60d0cacd30be8ae473-bd6c46daacfdc2ca1b42",
+          "file": "foundation.spec.ts",
+          "line": 3,
+          "column": 5
+        },
+        {
+          "title": "Arabic landing route sets the RTL document boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1039,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:31.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6b60d0cacd30be8ae473-27b150eb321b3c166488",
+          "file": "foundation.spec.ts",
+          "line": 34,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "phase2-visual.spec.ts",
+      "file": "phase2-visual.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "en visual shells at desktop width",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1653,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:32.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-ecd337ffd2dd1a016d64",
+          "file": "phase2-visual.spec.ts",
+          "line": 18,
+          "column": 9
+        },
+        {
+          "title": "ar visual shells at desktop width",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1625,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:34.079Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-a7115472b30a5c465fb1",
+          "file": "phase2-visual.spec.ts",
+          "line": 18,
+          "column": 9
+        },
+        {
+          "title": "en visual shells at phone width",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:35.716Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-c99817ca6bcf7a02c4d8",
+          "file": "phase2-visual.spec.ts",
+          "line": 18,
+          "column": 9
+        },
+        {
+          "title": "ar visual shells at phone width",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1104,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:36.957Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-f6f74ce480fc8c7a2011",
+          "file": "phase2-visual.spec.ts",
+          "line": 18,
+          "column": 9
+        },
+        {
+          "title": "language switch preserves route and state for the session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 563,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:38.071Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-09bd11f5b81954d18667",
+          "file": "phase2-visual.spec.ts",
+          "line": 49,
+          "column": 5
+        },
+        {
+          "title": "keyboard focus, mobile navigation, and reduced motion are usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 645,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:38.643Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-075a93d4656699fd4eed",
+          "file": "phase2-visual.spec.ts",
+          "line": 74,
+          "column": 5
+        },
+        {
+          "title": "loading, empty, and error states remain explicitly labelled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:39.299Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-28f36d45d3b785d5e88f",
+          "file": "phase2-visual.spec.ts",
+          "line": 97,
+          "column": 5
+        },
+        {
+          "title": "forms, safety modal, and state controls expose accessible names",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1030,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:39.862Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-88aa8db5868b06822db1",
+          "file": "phase2-visual.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "Arabic desktop header mirrors without overlap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 455,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:40.902Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a6cf3acd83e5a83b5a0-c495c8474f9adb9d4880",
+          "file": "phase2-visual.spec.ts",
+          "line": 189,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "phase3-auth.spec.ts",
+      "file": "phase3-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "registered signup, rotation, returning login, ownership, and role isolation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:41.419Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25ed3b0050eb327e5db8-d4e30bb980dcd43a0d4c",
+          "file": "phase3-auth.spec.ts",
+          "line": 242,
+          "column": 5
+        },
+        {
+          "title": "anonymous access is isolated, revocable, and expires server-side",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2054,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:44.648Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25ed3b0050eb327e5db8-a980ab77aa3207802b38",
+          "file": "phase3-auth.spec.ts",
+          "line": 413,
+          "column": 5
+        },
+        {
+          "title": "private admin credentials cross only the admin boundary",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15714,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out' })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out' }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out' })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out' }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out' })\u001b[22m\n\n    at D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts:549:64",
+                    "location": {
+                      "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                      "column": 64,
+                      "line": 549
+                    },
+                    "snippet": "  547 |     page.getByRole(\"dialog\", { name: \"Research administration\" }),\n  548 |   ).toBeVisible();\n> 549 |   await expect(page.getByRole(\"button\", { name: \"Sign out\" })).toBeVisible();\n      |                                                                ^\n  550 |   await context.close();\n  551 | });\n  552 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                        "column": 64,
+                        "line": 549
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Sign out' })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Sign out' }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Sign out' })\u001b[22m\n\n\n  547 |     page.getByRole(\"dialog\", { name: \"Research administration\" }),\n  548 |   ).toBeVisible();\n> 549 |   await expect(page.getByRole(\"button\", { name: \"Sign out\" })).toBeVisible();\n      |                                                                ^\n  550 |   await context.close();\n  551 | });\n  552 |\n    at D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts:549:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:18:46.710Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CyberGaza\\tmp\\remediation-20261109b\\browser-artifacts\\phase3-auth-private-admin--aaa88-oss-only-the-admin-boundary\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CyberGaza\\tmp\\remediation-20261109b\\browser-artifacts\\phase3-auth-private-admin--aaa88-oss-only-the-admin-boundary\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase3-auth.spec.ts",
+                    "column": 64,
+                    "line": 549
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "25ed3b0050eb327e5db8-545a26fb2841b6232a34",
+          "file": "phase3-auth.spec.ts",
+          "line": 511,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "phase4-assessment.spec.ts",
+      "file": "phase4-assessment.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "registered participant resumes answers and keeps scenario through language changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase4-assessment.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6824,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:03.057Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase4-assessment.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e373602df691ea2fde50-e9e5f95241d8d97d5e57",
+          "file": "phase4-assessment.spec.ts",
+          "line": 234,
+          "column": 5
+        },
+        {
+          "title": "anonymous participant who declines cannot start an attempt",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase4-assessment.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1565,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:10.158Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase4-assessment.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e373602df691ea2fde50-43348ba27aa7b1288212",
+          "file": "phase4-assessment.spec.ts",
+          "line": 583,
+          "column": 5
+        },
+        {
+          "title": "anonymous results require the owning active anonymous session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase4-assessment.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2180,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:11.732Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase4-assessment.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e373602df691ea2fde50-955e3756552024c86349",
+          "file": "phase4-assessment.spec.ts",
+          "line": 620,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "phase6-admin.spec.ts",
+      "file": "phase6-admin.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "enforces bootstrap rotation, role boundaries, records, filters, details, and RTL mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase6-admin.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3752,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:13.975Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase6-admin.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e7dcd23db62db0d82b6c-9f3aa745d1ca8ac352c8",
+          "file": "phase6-admin.spec.ts",
+          "line": 235,
+          "column": 5
+        },
+        {
+          "title": "participant deletion dialog is accessible and responsive in both languages",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase6-admin.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1291,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:17.854Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase6-admin.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e7dcd23db62db0d82b6c-724992c50d3fddfdece2",
+          "file": "phase6-admin.spec.ts",
+          "line": 330,
+          "column": 5
+        },
+        {
+          "title": "deletes only a selected test participant and related records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase6-admin.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:19.155Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase6-admin.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e7dcd23db62db0d82b6c-6851a1a3d0c0b13b07bb",
+          "file": "phase6-admin.spec.ts",
+          "line": 423,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "phase7-analytics.spec.ts",
+      "file": "phase7-analytics.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "protects analytics and reports consented source-aware metrics and scenarios",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2263,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Google Form import')\nExpected: visible\nError: strict mode violation: getByText('Google Form import') resolved to 2 elements:\n    1) <span class=\"source-label source-label--google_form\">Google Form import</span> aka getByText('Google Form import').first()\n    2) <span class=\"source-label source-label--google_form\">Google Form import</span> aka getByText('Google Form import').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Google Form import') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Google Form import')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Google Form import')\nExpected: visible\nError: strict mode violation: getByText('Google Form import') resolved to 2 elements:\n    1) <span class=\"source-label source-label--google_form\">Google Form import</span> aka getByText('Google Form import').first()\n    2) <span class=\"source-label source-label--google_form\">Google Form import</span> aka getByText('Google Form import').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Google Form import') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Google Form import')\u001b[22m\n\n    at D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts:406:54",
+                    "location": {
+                      "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts",
+                      "column": 54,
+                      "line": 406
+                    },
+                    "snippet": "  404 |   );\n  405 |   await expect(page.getByText(importedCode)).toBeVisible();\n> 406 |   await expect(page.getByText(\"Google Form import\")).toBeVisible();\n      |                                                      ^\n  407 |\n  408 |   await page.goto(\"/en/admin/scenario-analytics\");\n  409 |   await expect(page.locator(\".scenario-analytics-card\")).toHaveCount(8);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts",
+                        "column": 54,
+                        "line": 406
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Google Form import')\nExpected: visible\nError: strict mode violation: getByText('Google Form import') resolved to 2 elements:\n    1) <span class=\"source-label source-label--google_form\">Google Form import</span> aka getByText('Google Form import').first()\n    2) <span class=\"source-label source-label--google_form\">Google Form import</span> aka getByText('Google Form import').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Google Form import') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Google Form import')\u001b[22m\n\n\n  404 |   );\n  405 |   await expect(page.getByText(importedCode)).toBeVisible();\n> 406 |   await expect(page.getByText(\"Google Form import\")).toBeVisible();\n      |                                                      ^\n  407 |\n  408 |   await page.goto(\"/en/admin/scenario-analytics\");\n  409 |   await expect(page.locator(\".scenario-analytics-card\")).toHaveCount(8);\n    at D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts:406:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:20.237Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CyberGaza\\tmp\\remediation-20261109b\\browser-artifacts\\phase7-analytics-protects--eaa5a-aware-metrics-and-scenarios\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CyberGaza\\tmp\\remediation-20261109b\\browser-artifacts\\phase7-analytics-protects--eaa5a-aware-metrics-and-scenarios\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CyberGaza\\tmp\\remediation-20261109b\\e2e\\phase7-analytics.spec.ts",
+                    "column": 54,
+                    "line": 406
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7c572ec687a62eff6a8d-421e260fe3233f3060e5",
+          "file": "phase7-analytics.spec.ts",
+          "line": 315,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "ui-removals.spec.ts",
+      "file": "ui-removals.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mobile landing menu omits participant access in both locales",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 804,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:23.835Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "14a563206de935a5232e-e715e342aa70969f5d01",
+          "file": "ui-removals.spec.ts",
+          "line": 6,
+          "column": 5
+        },
+        {
+          "title": "anonymous session omits protected assessment content responsively",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 736,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-09T21:19:24.753Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "14a563206de935a5232e-c9caec3be90fcf072776",
+          "file": "ui-removals.spec.ts",
+          "line": 49,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-09T21:18:14.414Z",
+    "duration": 71155.154,
+    "expected": 36,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "timestamp": "2026-11-09T20:38:27.711Z",
+  "policy": "Trusted server runtime, non-owning, role-scoped command policies. Participant/admin authorization remains enforced in server DAL. No direct Data API end-user privileges.",
+  "checks": [
+    {
+      "name": "No elevated role attributes",
+      "status": "PASS",
+      "details": {
+        "rolsuper": false,
+        "rolinherit": false,
+        "rolbypassrls": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false
+      }
+    },
+    {
+      "name": "Owns no tables",
+      "status": "PASS"
+    },
+    {
+      "name": "No memberships",
+      "status": "PASS"
+    },
+    {
+      "name": "Permitted reads work under RLS",
+      "status": "PASS"
+    },
+    {
+      "name": "Denied TRUNCATE",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied DDL",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied role creation",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied database creation",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied RLS modification",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied content modification",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied audit mutation",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied maintenance score audit",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied schema creation",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "anon cannot read rows under existing RLS",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated cannot read rows under existing RLS",
+      "status": "PASS"
+    },
+    {
+      "name": "anon has no app-table ACLs",
+      "status": "PASS"
+    },
+    {
+      "name": "anon cannot truncate after removal",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "authenticated has no app-table ACLs",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated cannot truncate after removal",
+      "status": "PASS",
+      "details": "42501"
+    },
+    {
+      "name": "Denied operations left participants unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "RLS remains enabled",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-09T20:25:04.320Z",
+  "identity": {
+    "name": "remediation_synthetic",
+    "address": "127.0.0.1/32",
+    "port": 54919,
+    "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit"
+  },
+  "remoteUsed": false,
+  "appDir": "D:\\CyberGaza\\tmp\\remediation-20261109b\\app",
+  "migration": "direct Drizzle migrator after checking empty public schema"
+}

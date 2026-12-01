@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-09T20:32:48.266Z",
+  "productionIdentity": {
+    "projectId": "prj_A76Hivtz0VzWfGyMof11TMnJzyPr",
+    "method": "User personally verified Production DATABASE_URL equals local .env.local DATABASE_URL; not independently verified via hosting API"
+  },
+  "location": "D:/CyberGaza_Backups/2026-11-09T20-32-48-120Z",
+  "encryption": {
+    "algorithm": "AES-256-GCM",
+    "format": "12-byte IV, ciphertext, 16-byte authentication tag",
+    "keyStorage": "separate restricted directory; never embedded in scripts or reports"
+  },
+  "remoteMutations": false,
+  "artifacts": [
+    {
+      "name": "application.pgdump.enc",
+      "bytes": 173204,
+      "sha256": "40e1f1cded10ce741f9427a2c8f107499fcf78caf08456faeada763b7ae2d525"
+    },
+    {
+      "name": "snapshot-and-role-metadata.json.enc",
+      "bytes": 123417,
+      "sha256": "6d31d3368382c2b7e7791c715a556b1a2e71584dbc7bf0390191fde057ef59a8"
+    }
+  ],
+  "snapshotTime": "2026-11-09T20:32:53.929Z",
+  "serverVersion": "PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+  "includedSchemas": [
+    "drizzle",
+    "public"
+  ],
+  "excludedSchemas": [
+    "auth",
+    "extensions",
+    "graphql",
+    "graphql_public",
+    "realtime",
+    "storage",
+    "vault"
+  ],
+  "storage": "Storage binary objects are outside a PostgreSQL logical dump. Managed storage/auth/vault/realtime schemas excluded; separate provider recovery/export is required. No Storage credentials or objects downloaded.",
+  "dumpWarnings": "",
+  "applicationTables": 19,
+  "sequences": 0,
+  "roleDefinitions": "Captured accessible role attributes/configuration and memberships without passwords in encrypted metadata; managed role recreation must be reviewed, never replayed blindly.",
+  "dumpVersion": "pg_dump (PostgreSQL) 18.6",
+  "restoreVersion": "pg_restore (PostgreSQL) 18.6",
+  "status": "ENCRYPTED BACKUP CREATED; RESTORE PENDING"
+}

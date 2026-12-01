@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-07T19:12:55.415Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "src/auth/http.test.ts",
+    "--reporter=json",
+    "--outputFile=security-audit/evidence/body-original-results.json"
+  ],
+  "exitCode": 1,
+  "signal": null,
+  "stdout": "JSON report written to D:/CyberGaza/security-audit/evidence/body-original-results.json\n",
+  "stderr": "",
+  "error": "Command failed: C:\\Program Files\\nodejs\\node.exe node_modules/vitest/vitest.mjs run src/auth/http.test.ts --reporter=json --outputFile=security-audit/evidence/body-original-results.json\n"
+}

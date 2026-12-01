@@ -1,0 +1,46 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { Pool } from 'pg';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
+import EmbeddedPostgres from '../tmp/security-runtime/node_modules/embedded-postgres/dist/index.js';
+const root=process.cwd();
+const evidence=path.join(root,'security-audit/evidence');
+const appDir=path.join(root,'tmp/security-app');
+const databaseDir=path.join(root,'tmp/security-pg');
+const password=randomBytes(24).toString('hex');
+const database='security_audit_synthetic';
+const port=54917;
+const env={...process.env};
+for(const key of Object.keys(env))if(/DATABASE|SUPABASE|SESSION_SECRET|PHASE\d|APP_ORIGINS/.test(key))delete env[key];
+Object.assign(env,{DATABASE_URL:`postgresql://postgres:${password}@127.0.0.1:${port}/${database}`,DIRECT_DATABASE_URL:`postgresql://postgres:${password}@127.0.0.1:${port}/${database}`,SESSION_SECRET:randomBytes(32).toString('hex'),APP_ORIGINS:'http://127.0.0.1:3407',APP_TIMEZONE:'Asia/Hebron',ANONYMOUS_SESSION_HOURS:'24',REGISTERED_SESSION_DAYS:'30',NEXT_TELEMETRY_DISABLED:'1'});
+const logs=[];
+const pg=new EmbeddedPostgres({databaseDir,user:'postgres',password,port,persistent:true,authMethod:'scram-sha-256',postgresFlags:['-h','127.0.0.1'],autoRehydrateSymlinks:true,onLog:()=>{},onError:e=>logs.push(String(e))});
+let app;
+async function stop(){app?.kill();await pg.stop();}
+process.on('SIGTERM',()=>void stop().then(()=>process.exit()));
+process.on('SIGINT',()=>void stop().then(()=>process.exit()));
+try {
+  await fs.access(databaseDir).then(()=>{throw new Error('Refusing to reuse an existing cluster; inspect before reuse.');},()=>{});
+  await pg.initialise();await pg.start();await pg.createDatabase(database);
+  const pool=new Pool({connectionString:env.DATABASE_URL,max:1});
+  const identity=(await pool.query('select current_database() as name,inet_server_addr()::text as address,inet_server_port() as port,version() as version')).rows[0];
+  const tables=(await pool.query("select count(*)::int as count from information_schema.tables where table_schema='public'")).rows[0].count;
+  if(identity.name!==database||identity.address!=='127.0.0.1/32'&&identity.address!=='127.0.0.1'||identity.port!==port||tables!==0)throw new Error('Database isolation check failed');
+  await fs.writeFile(path.join(evidence,'isolation.json'),JSON.stringify({timestamp:new Date().toISOString(),identity,emptyPublicTables:tables,configuredRemoteDatabaseUsed:false,databaseDir,applicationDir:appDir,bind:'127.0.0.1',credentials:'fresh random, held only in ignored tmp/security-target.json',migrationMethod:'Drizzle migrate directly; repository wrapper pre-alters enum types before their initial creation, unsuitable for a fresh DB. No production schema operations.'},null,2));
+  await migrate(drizzle({client:pool}),{migrationsFolder:'./drizzle'});
+  await pool.end();
+  await new Promise((resolve,reject)=>{const c=spawn(process.execPath,['scripts/seed-foundation.mjs'],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});let output='';c.stdout.on('data',b=>output+=b);c.stderr.on('data',b=>output+=b);c.on('exit',async code=>{await fs.writeFile(path.join(evidence,'local-seed.json'),JSON.stringify({timestamp:new Date().toISOString(),exitCode:code,stdout:output.replaceAll(password,'[REDACTED]')},null,2));code===0?resolve():reject(new Error('seed failed'));});});
+  await fs.mkdir(appDir,{recursive:true});
+  for(const item of ['app','src','components','public','certs','package.json','tsconfig.json','next.config.ts','next-env.d.ts','pnpm-lock.yaml','pnpm-workspace.yaml'])await fs.cp(path.join(root,item),path.join(appDir,item),{recursive:true});
+  await fs.symlink(path.join(root,'node_modules'),path.join(appDir,'node_modules'),'junction').catch(e=>{if(e.code!=='EEXIST')throw e;});
+  const savedEnv=Object.fromEntries(['DATABASE_URL','DIRECT_DATABASE_URL','SESSION_SECRET','APP_ORIGINS','APP_TIMEZONE','ANONYMOUS_SESSION_HOURS','REGISTERED_SESSION_DAYS','NEXT_TELEMETRY_DISABLED'].map(key=>[key,env[key]]));
+  await fs.writeFile(path.join(root,'tmp/security-target.json'),JSON.stringify({env:savedEnv,baseURL:'http://127.0.0.1:3407',databaseDir,appDir}));
+  const output=await fs.open(path.join(evidence,'local-server.log'),'a');
+  app=spawn(process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'dev','--webpack','--hostname','127.0.0.1','--port','3407'],{cwd:appDir,env,windowsHide:true,stdio:['ignore',output.fd,output.fd]});
+  console.log('ISOLATION VERIFIED; migrated and seeded synthetic database. Local app starting on 127.0.0.1:3407.');
+  await new Promise(resolve=>app.on('exit',resolve));
+  await pg.stop();
+}catch(e){await fs.writeFile(path.join(evidence,'local-setup-error.json'),JSON.stringify({timestamp:new Date().toISOString(),message:e.message.replaceAll(password,'[REDACTED]'),logs:logs.map(x=>x.replaceAll(password,'[REDACTED]'))},null,2));console.error('Local setup failed; see sanitized evidence.');await pg.stop().catch(()=>{});process.exitCode=1;}

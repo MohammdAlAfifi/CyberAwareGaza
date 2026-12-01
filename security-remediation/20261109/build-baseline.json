@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-09T20:25:52.707Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "D:\\CyberGaza/node_modules/next/dist/bin/next",
+    "build",
+    "--webpack"
+  ],
+  "cwd": "D:\\CyberGaza\\tmp\\remediation-20261109b\\app",
+  "exitCode": 1
+}

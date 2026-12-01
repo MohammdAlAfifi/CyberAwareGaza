@@ -1,0 +1,17 @@
+Error: Cannot find module '../src/i18n'
+Require stack:
+- D:\CyberGaza\tmp\remediation-20261109b\e2e\ui-removals.spec.ts
+- D:\CyberGaza\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\common\index.js
+- D:\CyberGaza\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\program.js
+- D:\CyberGaza\node_modules\.pnpm\@playwright+test@1.63.0\node_modules\@playwright\test\cli.js
+
+   at ui-removals.spec.ts:2
+
+  1 | import { expect, test } from "@playwright/test";
+> 2 | import { getDictionary } from "../src/i18n";
+    | ^
+  3 |
+  4 | const phone = { width: 375, height: 667 };
+  5 |
+    at Object.<anonymous> (D:\CyberGaza\tmp\remediation-20261109b\e2e\ui-removals.spec.ts:2:1)
+

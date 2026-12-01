@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-09T22:02:27.884Z",
+  "before": {
+    "Files": 7949,
+    "Unencrypted": 1285,
+    "UnencryptedNonEmpty": 0,
+    "UnencryptedBytes": 0
+  },
+  "after": {
+    "Files": 7949,
+    "Unencrypted": 1285,
+    "UnencryptedNonEmpty": 0,
+    "UnencryptedBytes": 0
+  },
+  "allReadableFileContentsUnchanged": true,
+  "status": "PASS",
+  "note": "Main application backup ciphertext/key unaffected. Every populated restore file is EFS encrypted; unmarked files are zero-byte native PostgreSQL placeholders. An explicit cipher pass was also performed; access ACL restricted throughout."
+}

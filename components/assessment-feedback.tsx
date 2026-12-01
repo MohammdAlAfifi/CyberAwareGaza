@@ -5,10 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 
 import { Icon } from "@/components/icon";
 import { getDictionary, type Locale } from "@/src/i18n";
-import {
-  FEEDBACK_COMMENT_LIMIT,
-  ratingFields,
-} from "@/src/feedback/validation";
+import { FEEDBACK_COMMENT_LIMIT, ratingFields } from "@/src/feedback/constants";
 import styles from "./assessment-feedback.module.css";
 
 export function AssessmentFeedback({

@@ -1,0 +1,381 @@
+{
+  "timestamp": "2026-11-07T19:35:48.524Z",
+  "command": "node security-audit/triage.mjs",
+  "uniqueAdvisories": 23,
+  "reportedSeverityCounts": {
+    "info": 0,
+    "low": 2,
+    "moderate": 14,
+    "high": 5,
+    "critical": 2
+  },
+  "sharpVersion": "0.35.5",
+  "conclusion": "Affected package versions remain and require maintenance triage. No dependency exploit against this application was confirmed. Scanner severities are not application finding severities.",
+  "warnings": [
+    {
+      "id": "GHSA-67mh-4wv8-2f99",
+      "module": "esbuild",
+      "severity": "moderate",
+      "title": "esbuild enables any website to send any requests to the development server and read the response",
+      "versions": [
+        "0.18.20"
+      ],
+      "paths": [
+        ".>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
+    },
+    {
+      "id": "GHSA-w5hq-g745-h8pq",
+      "module": "uuid",
+      "severity": "moderate",
+      "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+      "versions": [
+        "8.3.2"
+      ],
+      "paths": [
+        ".>exceljs>uuid"
+      ],
+      "classification": "NOT REACHABLE in reviewed ExcelJS call sites",
+      "manualReview": "ExcelJS uses uuid.v4; the advisory concerns v3/v5/v6 with caller-provided buffers. No XLSX uploads/import parsing feature is provided.",
+      "primaryReference": "https://github.com/advisories/GHSA-w5hq-g745-h8pq"
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "module": "source-map-js",
+      "severity": "high",
+      "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+      "versions": [
+        "1.2.1"
+      ],
+      "paths": [
+        ".>next>postcss>source-map-js",
+        ".>vitest>@vitest/mocker>vite>postcss>source-map-js",
+        ".>vitest>vite>postcss>source-map-js"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "Installed affected version confirmed. No application feature accepts user-supplied source maps. Build/tooling exposure remains untested.",
+      "primaryReference": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+    },
+    {
+      "id": "GHSA-3w37-wq28-93x7",
+      "module": "next",
+      "severity": "moderate",
+      "title": "Next.js: Pending `use cache` fill can leak Draft Mode content into regular responses and persisted pages",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "No use-cache directives, cacheComponents setting or Draft Mode usage found. No exploit attempted.",
+      "primaryReference": "https://github.com/advisories/GHSA-3w37-wq28-93x7"
+    },
+    {
+      "id": "GHSA-4jqv-mc3x-m676",
+      "module": "next",
+      "severity": "moderate",
+      "title": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "Deployment and framework cache preconditions require separate investigation. Vercel production build/runtime identity was not independently verified.",
+      "primaryReference": "https://github.com/advisories/GHSA-4jqv-mc3x-m676"
+    },
+    {
+      "id": "GHSA-39w2-rjm5-chcv",
+      "module": "next",
+      "severity": "low",
+      "title": "Next.js has information disclosure in development server's Model Context Protocol endpoint",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "Development-only risk; isolated server bound to loopback. Production dev endpoint not probed.",
+      "primaryReference": "https://github.com/advisories/GHSA-39w2-rjm5-chcv"
+    },
+    {
+      "id": "GHSA-f87g-xv8r-7p7x",
+      "module": "next",
+      "severity": "moderate",
+      "title": "Next.js has information disclosure in App Router metadata image routes via dynamicParams bypass",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "No dynamic image metadata route/generateImageMetadata found; static favicon exists. No bypass attempted.",
+      "primaryReference": "https://github.com/advisories/GHSA-f87g-xv8r-7p7x"
+    },
+    {
+      "id": "GHSA-mcj8-r9mp-w47p",
+      "module": "next",
+      "severity": "moderate",
+      "title": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "Deployment and framework cache preconditions require separate investigation. Vercel production build/runtime identity was not independently verified.",
+      "primaryReference": "https://github.com/advisories/GHSA-mcj8-r9mp-w47p"
+    },
+    {
+      "id": "GHSA-cjq9-62q9-8jv4",
+      "module": "next",
+      "severity": "high",
+      "title": "Next.js has Server-Side Request Forgery in Image Optimization",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "NOT APPLICABLE to current image configuration",
+      "manualReview": "No images.remotePatterns; local optimizer rejected an unallowlisted URL. Vendor identifies absent remotePatterns as unaffected.",
+      "primaryReference": "https://github.com/vercel/next.js/security/advisories/GHSA-cjq9-62q9-8jv4"
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "module": "vite",
+      "severity": "moderate",
+      "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+      "versions": [
+        "8.3.1"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker>vite",
+        ".>vitest>vite"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-698v-4r3x-3vcv"
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "module": "vite",
+      "severity": "moderate",
+      "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+      "versions": [
+        "8.3.1"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker>vite",
+        ".>vitest>vite"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-r825-w8mm-5pxw"
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "module": "vite",
+      "severity": "high",
+      "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+      "versions": [
+        "8.3.1"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker>vite",
+        ".>vitest>vite"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-587h-7wmj-h5pm"
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "module": "vite",
+      "severity": "low",
+      "title": "Vite: Cross origin script execution through Vite custom middleware",
+      "versions": [
+        "8.3.1"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker>vite",
+        ".>vitest>vite"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw"
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "module": "vite",
+      "severity": "moderate",
+      "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+      "versions": [
+        "8.3.1"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker>vite",
+        ".>vitest>vite"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22"
+    },
+    {
+      "id": "GHSA-vfpm-58rq-9qcg",
+      "module": "vite",
+      "severity": "moderate",
+      "title": "Vite: First 4 bytes of files outside of `server.fs` setting is exposed by `?vite-wasm-instance`",
+      "versions": [
+        "8.3.1"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker>vite",
+        ".>vitest>vite"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-vfpm-58rq-9qcg"
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "module": "@vitest/mocker",
+      "severity": "moderate",
+      "title": "Vitest: Code injection via unauthenticated manual mock registration",
+      "versions": [
+        "5.0.2"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8"
+    },
+    {
+      "id": "GHSA-xp26-3454-mjgp",
+      "module": "@vitest/mocker",
+      "severity": "moderate",
+      "title": "Vitest: Windows backslash traversal bypasses the @vitest/mocker redirect allowlist fix",
+      "versions": [
+        "5.0.2"
+      ],
+      "paths": [
+        ".>vitest>@vitest/mocker"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-xp26-3454-mjgp"
+    },
+    {
+      "id": "GHSA-2464-fhr4-w9xw",
+      "module": "next",
+      "severity": "critical",
+      "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "FALSE POSITIVE for reviewed installed graph",
+      "manualReview": "Installed sharp 0.35.5 meets the vendor workaround >=0.35.5; production installed graph not independently accessible. Windows test host also differs from the advisory glibc Linux prerequisite.",
+      "primaryReference": "https://github.com/vercel/next.js/security/advisories/GHSA-2464-fhr4-w9xw"
+    },
+    {
+      "id": "GHSA-p3m5-59mp-jv5r",
+      "module": "next",
+      "severity": "high",
+      "title": "Next.js: Denial of Service in App Router using Server Actions",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "NOT APPLICABLE to current action inventory",
+      "manualReview": "No use-server directives or compiled node/edge Server Actions. Vendor excludes applications without Server Actions.",
+      "primaryReference": "https://github.com/vercel/next.js/security/advisories/GHSA-p3m5-59mp-jv5r"
+    },
+    {
+      "id": "GHSA-h694-7cp9-m8p3",
+      "module": "next",
+      "severity": "moderate",
+      "title": "next.js cache leak across root param values in nested 'use cache' functions",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "No use-cache directives, cacheComponents setting or Draft Mode usage found. No exploit attempted.",
+      "primaryReference": "https://github.com/advisories/GHSA-h694-7cp9-m8p3"
+    },
+    {
+      "id": "GHSA-673q-mjm6-r5xr",
+      "module": "next",
+      "severity": "critical",
+      "title": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+      "versions": [
+        "16.3.6"
+      ],
+      "paths": [
+        ".>next"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "No use-cache directives, cacheComponents setting or Draft Mode usage found. No exploit attempted.",
+      "primaryReference": "https://github.com/advisories/GHSA-673q-mjm6-r5xr"
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "module": "zod",
+      "severity": "high",
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "versions": [
+        "4.6.5"
+      ],
+      "paths": [
+        ".>zod",
+        ".>eslint-config-next>eslint-plugin-react-hooks>zod",
+        ".>eslint-config-next>eslint-plugin-react-hooks>zod-validation-error>zod"
+      ],
+      "classification": "CONDITIONAL / UNVERIFIED",
+      "manualReview": "Installed affected version confirmed; application uses bounded object schemas rather than constrained untrusted collections. JSON reader is now bounded locally. No memory-exhaustion exploit attempted.",
+      "primaryReference": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "module": "minimatch",
+      "severity": "moderate",
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "versions": [
+        "10.2.6"
+      ],
+      "paths": [
+        ".>eslint-config-next>eslint-import-resolver-typescript>eslint-plugin-import>eslint-module-utils>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>eslint-import-resolver-typescript>eslint-plugin-import>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>eslint-plugin-import>eslint-module-utils>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>eslint-plugin-import>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/type-utils>@typescript-eslint/utils>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/eslint-plugin>@typescript-eslint/utils>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/parser>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/typescript-estree>minimatch",
+        ".>eslint-config-next>typescript-eslint>@typescript-eslint/utils>@typescript-eslint/typescript-estree>minimatch"
+      ],
+      "classification": "CONDITIONAL DEVELOPMENT / UNVERIFIED",
+      "manualReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "primaryReference": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    }
+  ]
+}

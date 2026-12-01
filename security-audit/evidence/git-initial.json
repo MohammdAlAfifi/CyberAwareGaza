@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-07T19:10:31.120Z",
+  "command": [
+    "git",
+    "status",
+    "--short"
+  ],
+  "exitCode": 0,
+  "stdout": "?? security-audit/\n",
+  "stderr": ""
+}

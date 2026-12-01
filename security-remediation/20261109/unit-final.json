@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-09T20:54:22.521Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--reporter=json",
+    "--outputFile=D:\\CyberGaza/security-remediation/20261109/unit-final-results.json"
+  ],
+  "cwd": "D:\\CyberGaza",
+  "exitCode": 0
+}

@@ -1,0 +1,101 @@
+{
+  "command": "node security-audit/supplemental.mjs",
+  "checks": [
+    {
+      "id": "Z05",
+      "purpose": "Denied operations preserve every substantive research/application table",
+      "expected": "Identical hashes before/after participant imports/deletes/exports/diagnostics",
+      "observed": {
+        "statuses": [
+          401,
+          401,
+          401,
+          401,
+          401
+        ],
+        "unchangedTables": [
+          "accounts",
+          "participants",
+          "assessment_attempts",
+          "assessment_draft_answers",
+          "responses",
+          "assessment_feedback",
+          "consents",
+          "import_batches",
+          "import_rows",
+          "admin_audit",
+          "counters"
+        ],
+        "excludedOperationalTables": [
+          "sessions (legitimate last-seen updates)",
+          "rate_limits"
+        ]
+      },
+      "timestamp": "2026-11-09T21:39:30.905Z",
+      "method": "runtime",
+      "environment": "isolated local app/database unless explicitly production HEAD",
+      "status": "PASS"
+    },
+    {
+      "id": "Z04",
+      "purpose": "Direct admin details and diagnostics legitimate access",
+      "expected": "Admin 200; participant redirected/denied",
+      "observed": "Assertions satisfied",
+      "timestamp": "2026-11-09T21:39:30.971Z",
+      "method": "runtime",
+      "environment": "isolated local app/database unless explicitly production HEAD",
+      "status": "PASS"
+    },
+    {
+      "id": "Z03",
+      "purpose": "Anonymous completed results and public-code access isolate two independent sessions",
+      "expected": "Owner result/identifier 200; other anonymous result 404 and identifier 403",
+      "observed": "Assertions satisfied",
+      "timestamp": "2026-11-09T21:39:31.058Z",
+      "method": "runtime",
+      "environment": "isolated local app/database unless explicitly production HEAD",
+      "status": "PASS"
+    },
+    {
+      "id": "N03",
+      "purpose": "Framework image SSRF, redirect query and header-injection rejection",
+      "expected": "Unallowlisted loopback URL rejected; no external redirect or injected header",
+      "observed": "Image optimizer rejected unallowlisted URL; no external request target was contacted by the harness. No application OS-command or user-path filesystem sink found in source review.",
+      "timestamp": "2026-11-09T21:39:31.163Z",
+      "method": "runtime",
+      "environment": "isolated local app/database unless explicitly production HEAD",
+      "status": "PASS"
+    },
+    {
+      "id": "D03",
+      "purpose": "Actual migrated database enforces uniqueness, ratings, foreign keys and rollback",
+      "expected": "23505 duplicate; 23514 rating; 23503 foreign key; no persisted change",
+      "observed": {
+        "sqlstates": [
+          "23505",
+          "23514",
+          "23503"
+        ],
+        "rollbackVerified": true
+      },
+      "timestamp": "2026-11-09T21:39:31.211Z",
+      "method": "runtime",
+      "environment": "isolated local app/database unless explicitly production HEAD",
+      "status": "PASS"
+    },
+    {
+      "id": "N01",
+      "purpose": "Real browser stored/reflected/DOM XSS probes with Arabic data",
+      "expected": "No execution; stored value displayed as text; reflected SVG creates no DOM element",
+      "observed": {
+        "browserVersion": "153.0.8010.12",
+        "stored": "Encoded as literal text",
+        "reflectedAndDOM": "No injected SVG or execution for this query probe"
+      },
+      "timestamp": "2026-11-09T21:39:31.223Z",
+      "method": "runtime",
+      "environment": "isolated local app/database unless explicitly production HEAD",
+      "status": "PASS"
+    }
+  ]
+}

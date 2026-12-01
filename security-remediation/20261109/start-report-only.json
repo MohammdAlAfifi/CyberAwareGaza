@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-09T20:58:18.514Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "D:\\CyberGaza/node_modules/next/dist/bin/next",
+    "start",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "3419"
+  ],
+  "cwd": "D:\\CyberGaza\\tmp\\remediation-20261109b\\app",
+  "exitCode": 1
+}

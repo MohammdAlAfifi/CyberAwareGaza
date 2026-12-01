@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-09T21:32:57.789Z",
+  "remoteUsed": false,
+  "database": "cyberaware_restore_snapshot",
+  "port": 54921,
+  "restoreDirectory": "D:/CyberGaza_Backups/2026-11-09T20-32-48-120Z/restore",
+  "encryptedAtRest": "Windows EFS; inherited restricted ACL",
+  "snapshotTime": "2026-11-09T20:32:53.929Z",
+  "identity": {
+    "name": "cyberaware_restore_snapshot",
+    "port": 54921,
+    "address": "127.0.0.1/32"
+  },
+  "pgRestoreExitCode": 0,
+  "schemaComparison": "Independent second restore of same archive on PostgreSQL 18; snapshot PostgreSQL 17 deparser differences are not treated as schema changes.",
+  "tableCountsMatch": 19,
+  "constraintsMatch": 242,
+  "indexesMatch": 53,
+  "policiesMatch": 0,
+  "functionsMatch": 0,
+  "triggersMatch": 0,
+  "grantsMatch": 532,
+  "fullRowSetsMatchSameArchive": 20,
+  "migrationHistoryTableVerified": true,
+  "allocationCounterValuesMatch": true,
+  "sequencesMatch": 0,
+  "relationshipsVerified": 28,
+  "status": "PASS",
+  "limitations": [
+    "Application public/drizzle schemas only; managed schemas and Storage binaries excluded as listed in backup-result.json.",
+    "Role attributes/configuration captured encrypted; local roles recreated as inert NOLOGIN roles, never replaying managed superuser/bypass credentials.",
+    "Sequences are nontransactional in PostgreSQL; current application has no public sequences. UUIDs and transactional allocation counters are covered.",
+    "Backup covers snapshot only, never later submissions. No production restore or mutation performed."
+  ],
+  "clusterStopped": true
+}

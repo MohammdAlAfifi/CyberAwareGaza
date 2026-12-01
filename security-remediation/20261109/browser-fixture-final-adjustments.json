@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-09T21:18:13.378Z",
+  "changes": [
+    "Expire only the synthetic anonymous session while keeping created_at earlier than expires_at, as required by the real schema.",
+    "Nine metric icons match the existing administration dashboard (the additional imported metric predates this task)."
+  ],
+  "applicationUnchanged": true
+}

@@ -1,0 +1,429 @@
+{
+  "timestamp": "2026-11-09T21:12:32.627Z",
+  "beforeCount": 23,
+  "afterCount": 3,
+  "afterRegistrySeverities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 3,
+    "high": 0,
+    "critical": 0
+  },
+  "finalVersions": {
+    "next": "16.4.1",
+    "zod": "4.6.6",
+    "vitest": "5.0.3",
+    "vite": "8.3.3",
+    "eslint-config-next": "16.4.1",
+    "sharp": "0.35.5"
+  },
+  "policy": "No forced major upgrades, unsafe transitive overrides, or blanket audit-fix command. Vite is explicitly pinned as the compatible Vitest peer; source-map-js refreshed inside declared parent ranges. Original advisory prerequisites are retained even for removed versions. No 23-application-exploit claim.",
+  "rows": [
+    {
+      "id": "GHSA-67mh-4wv8-2f99",
+      "module": "esbuild",
+      "cve": null,
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "0.25.0",
+      "officialRange": "<= 0.24.2",
+      "officialSource": "https://api.github.com/repos/evanw/esbuild/security-advisories/GHSA-67mh-4wv8-2f99",
+      "primaryCodeReferences": [
+        "https://github.com/evanw/esbuild/commit/de85afd65edec9ebc44a11e245fd9e9a2e99760d"
+      ],
+      "disposition": "UNRESOLVED / CONDITIONAL",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "residual": "Only the old Drizzle esm-loader toolchain remains affected. The advisory concerns an exposed esbuild development server, not build/CLI use. No such server was run. Updating 0.18 to 0.24 through an override would cross the parent compatibility boundary; await a reviewed parent upgrade."
+    },
+    {
+      "id": "GHSA-w5hq-g745-h8pq",
+      "module": "uuid",
+      "cve": "CVE-2026-41907",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "12.0.1",
+      "officialRange": ">= 12.0.0, < 12.0.1",
+      "officialSource": "https://api.github.com/repos/uuidjs/uuid/security-advisories/GHSA-w5hq-g745-h8pq",
+      "primaryCodeReferences": [
+        "https://github.com/uuidjs/uuid/commit/3d2c5b0342f0fcb52a5ac681c3d47c13e7444b34",
+        "https://github.com/uuidjs/uuid/releases/tag/v14.0.0",
+        "https://github.com/uuidjs/uuid/commit/32389c887c9e75f90442ee4cc95bbab0c4e8346e"
+      ],
+      "disposition": "UNRESOLVED / CONDITIONAL",
+      "originalPreconditionReview": "ExcelJS uses uuid.v4; the advisory concerns v3/v5/v6 with caller-provided buffers. No XLSX uploads/import parsing feature is provided.",
+      "residual": "ExcelJS reviewed call sites use v4. The affected v3/v5/v6 caller-buffer functions are not used; no XLSX uploads exist. Do not force uuid 11 into an ExcelJS dependency declaring uuid 8."
+    },
+    {
+      "id": "GHSA-68fv-2mgg-jv7q",
+      "module": "source-map-js",
+      "cve": "CVE-2026-93749",
+      "registrySeverity": "high",
+      "officialSeverity": "high",
+      "identityMatches": true,
+      "officialPatchedVersion": "1.2.2",
+      "officialRange": ">= 1.0.0, < 1.2.2",
+      "officialSource": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q",
+      "primaryCodeReferences": [
+        "https://github.com/7rulnik/source-map-js/issues/76",
+        "https://github.com/7rulnik/source-map-js",
+        "https://github.com/7rulnik/source-map-js/blob/c1cd8904bb7bd0c7fb5879fcda48134d82a27934/lib/source-node.js#L115-L118"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Installed affected version confirmed. No application feature accepts user-supplied source maps. Build/tooling exposure remains untested."
+    },
+    {
+      "id": "GHSA-3w37-wq28-93x7",
+      "module": "next",
+      "cve": "CVE-2026-94544",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.3.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-3w37-wq28-93x7",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/bd9214f9a32854a011bf5fe58e481dffe1bbf598",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "No use-cache directives, cacheComponents setting or Draft Mode usage found. No exploit attempted."
+    },
+    {
+      "id": "GHSA-4jqv-mc3x-m676",
+      "module": "next",
+      "cve": "CVE-2026-94543",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.0.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-4jqv-mc3x-m676",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/52c94abdd2ea5f416f5e8353ea8a2edd3fe311b8",
+        "https://github.com/vercel/next.js/commit/719e4c67d6e92df60246f95e1d96e2dd60789a52",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.27"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Deployment and framework cache preconditions require separate investigation. Vercel production build/runtime identity was not independently verified."
+    },
+    {
+      "id": "GHSA-39w2-rjm5-chcv",
+      "module": "next",
+      "cve": "CVE-2026-94486",
+      "registrySeverity": "low",
+      "officialSeverity": "low",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.0.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-39w2-rjm5-chcv",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/2d9f50a409312696145b82b3157aadb6b1fef476",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development-only risk; isolated server bound to loopback. Production dev endpoint not probed."
+    },
+    {
+      "id": "GHSA-f87g-xv8r-7p7x",
+      "module": "next",
+      "cve": "CVE-2026-94485",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.0.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-f87g-xv8r-7p7x",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/2d9f50a409312696145b82b3157aadb6b1fef476",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "No dynamic image metadata route/generateImageMetadata found; static favicon exists. No bypass attempted."
+    },
+    {
+      "id": "GHSA-mcj8-r9mp-w47p",
+      "module": "next",
+      "cve": "CVE-2026-94484",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.0.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-mcj8-r9mp-w47p",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/52c94abdd2ea5f416f5e8353ea8a2edd3fe311b8",
+        "https://github.com/vercel/next.js/commit/719e4c67d6e92df60246f95e1d96e2dd60789a52",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.27"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Deployment and framework cache preconditions require separate investigation. Vercel production build/runtime identity was not independently verified."
+    },
+    {
+      "id": "GHSA-cjq9-62q9-8jv4",
+      "module": "next",
+      "cve": "CVE-2026-94483",
+      "registrySeverity": "high",
+      "officialSeverity": "high",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.0.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-cjq9-62q9-8jv4",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/e002ad68bd676bb0ed0c87bb22e3590304763e0b",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "No images.remotePatterns; local optimizer rejected an unallowlisted URL. Vendor identifies absent remotePatterns as unaffected."
+    },
+    {
+      "id": "GHSA-698v-4r3x-3vcv",
+      "module": "vite",
+      "cve": "CVE-2026-112943",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "8.3.3",
+      "officialRange": ">= 8.3.0, <= 8.3.2",
+      "officialSource": "https://api.github.com/repos/vitejs/launch-editor/security-advisories/GHSA-698v-4r3x-3vcv",
+      "primaryCodeReferences": [
+        "https://github.com/vitejs/launch-editor/pull/155",
+        "https://github.com/vitejs/launch-editor/commit/3c2f9bf2ff8fe63d056a8f9cc52d825b66ca79fc",
+        "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-r825-w8mm-5pxw",
+      "module": "vite",
+      "cve": "CVE-2026-112944",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "8.3.3",
+      "officialRange": ">= 8.3.0, <= 8.3.2",
+      "officialSource": "https://api.github.com/repos/vitejs/launch-editor/security-advisories/GHSA-r825-w8mm-5pxw",
+      "primaryCodeReferences": [
+        "https://github.com/vitejs/launch-editor/pull/156",
+        "https://github.com/vitejs/launch-editor/commit/f6e6701bb1f16f2dd242b321374f1b6cca6eb6d4",
+        "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-587h-7wmj-h5pm",
+      "module": "vite",
+      "cve": "CVE-2026-112942",
+      "registrySeverity": "high",
+      "officialSeverity": "high",
+      "identityMatches": true,
+      "officialPatchedVersion": "8.3.3",
+      "officialRange": ">= 8.3.0, <= 8.3.2",
+      "officialSource": "https://api.github.com/repos/vitejs/launch-editor/security-advisories/GHSA-587h-7wmj-h5pm",
+      "primaryCodeReferences": [
+        "https://github.com/vitejs/launch-editor/commit/f13cd835d4b8e860b1d4d080ad8a490cc2463679",
+        "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-9jrq-w75r-8gcw",
+      "module": "vite",
+      "cve": "CVE-2026-112945",
+      "registrySeverity": "low",
+      "officialSeverity": "low",
+      "identityMatches": true,
+      "officialPatchedVersion": "8.3.3",
+      "officialRange": ">= 8.3.0, <= 8.3.2",
+      "officialSource": "https://api.github.com/repos/vitejs/vite/security-advisories/GHSA-9jrq-w75r-8gcw",
+      "primaryCodeReferences": [
+        "https://github.com/vitejs/vite/pull/23653",
+        "https://github.com/vitejs/vite/commit/7dafd8e56f152403a3230608fa4005273c2e9e17"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-rq7h-c2jc-7f22",
+      "module": "vite",
+      "cve": "CVE-2026-112946",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "8.3.3",
+      "officialRange": ">= 8.3.0, <= 8.3.2",
+      "officialSource": "https://api.github.com/repos/vitejs/vite/security-advisories/GHSA-rq7h-c2jc-7f22",
+      "primaryCodeReferences": [
+        "https://github.com/vitejs/vite/pull/23656",
+        "https://github.com/vitejs/vite/commit/170b92791421bcd484f7325936d989a82d6bd4aa",
+        "https://github.com/vitejs/vite/commit/45c0e3392a298626955a0ab93a8e51232daac721"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-vfpm-58rq-9qcg",
+      "module": "vite",
+      "cve": "CVE-2026-112947",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "8.3.3",
+      "officialRange": ">= 8.3.0, <= 8.3.2",
+      "officialSource": "https://api.github.com/repos/vitejs/vite/security-advisories/GHSA-vfpm-58rq-9qcg",
+      "primaryCodeReferences": [
+        "https://github.com/vitejs/vite/pull/23655",
+        "https://github.com/vitejs/vite/commit/b6c6d2fb3f853aab4092dc25f0d6816a96c23dff",
+        "https://github.com/vitejs/vite/commit/ba8b7ab43b4afa5d0292ab4b6e3a7b5033cc9c73"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-qxg6-89mg-rqv8",
+      "module": "@vitest/mocker",
+      "cve": "CVE-2026-112949",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "5.0.3",
+      "officialRange": ">= 5.0.0-beta.1, < 5.0.3",
+      "officialSource": "https://api.github.com/repos/vitest-dev/vitest/security-advisories/GHSA-qxg6-89mg-rqv8",
+      "primaryCodeReferences": [
+        "https://github.com/vitest-dev/vitest/commit/15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+        "https://github.com/vitest-dev/vitest/commit/b825313243dc55757e8d7c0f9e7a792135e13473",
+        "https://github.com/vitest-dev/vitest/releases/tag/v4.1.12"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-xp26-3454-mjgp",
+      "module": "@vitest/mocker",
+      "cve": "CVE-2026-112950",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "5.0.3",
+      "officialRange": ">= 5.0.0-rc.2, < 5.0.3",
+      "officialSource": "https://api.github.com/repos/vitest-dev/vitest/security-advisories/GHSA-xp26-3454-mjgp",
+      "primaryCodeReferences": [
+        "https://github.com/vitest-dev/vitest/commit/15cc006aa9f8683dc5f7e895d011fa7dc751ce35",
+        "https://github.com/vitest-dev/vitest/commit/b825313243dc55757e8d7c0f9e7a792135e13473",
+        "https://github.com/vitest-dev/vitest/releases/tag/v4.1.12"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services."
+    },
+    {
+      "id": "GHSA-2464-fhr4-w9xw",
+      "module": "next",
+      "cve": null,
+      "registrySeverity": "critical",
+      "officialSeverity": "critical",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.4.1",
+      "officialRange": ">= 16.0.0, <= 16.4.0",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-2464-fhr4-w9xw",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/5e3b687b5edb868b064bdc058d768a7021e7f6ad",
+        "https://github.com/vercel/next.js/commit/9571ec899f063df6533351bec390ccb2cc0af6a3",
+        "https://github.com/vercel/next.js/releases/tag/v15.5.28"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Installed sharp 0.35.5 meets the vendor workaround >=0.35.5; production installed graph not independently accessible. Windows test host also differs from the advisory glibc Linux prerequisite."
+    },
+    {
+      "id": "GHSA-p3m5-59mp-jv5r",
+      "module": "next",
+      "cve": "CVE-2026-94482",
+      "registrySeverity": "high",
+      "officialSeverity": "high",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.4.1",
+      "officialRange": ">= 16.0.0, <= 16.4.0",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-p3m5-59mp-jv5r",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/releases/tag/v15.5.28",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "No use-server directives or compiled node/edge Server Actions. Vendor excludes applications without Server Actions."
+    },
+    {
+      "id": "GHSA-h694-7cp9-m8p3",
+      "module": "next",
+      "cve": "CVE-2026-103004",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.3.8",
+      "officialRange": ">= 16.3.0, < 16.3.8",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-h694-7cp9-m8p3",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/e92db4536a7f34ae2dbda583cfa1b4e0d06d1865",
+        "https://github.com/vercel/next.js/releases/tag/v16.3.8"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "No use-cache directives, cacheComponents setting or Draft Mode usage found. No exploit attempted."
+    },
+    {
+      "id": "GHSA-673q-mjm6-r5xr",
+      "module": "next",
+      "cve": null,
+      "registrySeverity": "critical",
+      "officialSeverity": "critical",
+      "identityMatches": true,
+      "officialPatchedVersion": "16.4.1",
+      "officialRange": ">= 16.0.0, <= 16.4.0",
+      "officialSource": "https://api.github.com/repos/vercel/next.js/security-advisories/GHSA-673q-mjm6-r5xr",
+      "primaryCodeReferences": [
+        "https://github.com/vercel/next.js/commit/a4cea6aec5da89d116b8960e113189cf51745d2f",
+        "https://github.com/vercel/next.js/releases/tag/v16.4.1"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "No use-cache directives, cacheComponents setting or Draft Mode usage found. No exploit attempted."
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "module": "zod",
+      "cve": "CVE-2023-54404",
+      "registrySeverity": "high",
+      "officialSeverity": "high",
+      "identityMatches": true,
+      "officialPatchedVersion": "4.6.6",
+      "officialRange": "< 4.6.6",
+      "officialSource": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+      "primaryCodeReferences": [
+        "https://github.com/colinhacks/zod/issues/1872",
+        "https://github.com/colinhacks/zod/pull/6475",
+        "https://github.com/colinhacks/zod/pull/6652"
+      ],
+      "disposition": "FIXED LOCALLY (affected version removed)",
+      "originalPreconditionReview": "Installed affected version confirmed; application uses bounded object schemas rather than constrained untrusted collections. JSON reader is now bounded locally. No memory-exhaustion exploit attempted."
+    },
+    {
+      "id": "GHSA-g3hv-75wg-m249",
+      "module": "minimatch",
+      "cve": "CVE-2026-118764",
+      "registrySeverity": "moderate",
+      "officialSeverity": "medium",
+      "identityMatches": true,
+      "officialPatchedVersion": "11.0.1",
+      "officialRange": ">= 7.0.0, < 11.0.1",
+      "officialSource": "https://api.github.com/repos/isaacs/minimatch/security-advisories/GHSA-g3hv-75wg-m249",
+      "primaryCodeReferences": [
+        "https://github.com/isaacs/minimatch/commit/77a0f5c4b80bdc641c3c930a1d9edf5ad2db57f8",
+        "https://github.com/isaacs/minimatch/releases/tag/v11.0.1",
+        "https://github.com/isaacs/minimatch/commit/297b6c1a01f2410b3ba1ebed14ba222d0c3c1033"
+      ],
+      "disposition": "UNRESOLVED / CONDITIONAL",
+      "originalPreconditionReview": "Development dependency; test execution used vitest run and esbuild build, not a public Vite/Vitest/esbuild server. No exploit attempted. Do not expose development services.",
+      "residual": "Lint tooling only. Vendor describes attacker-controlled glob preprocessing with optimizationLevel >= 2. Application requests do not supply lint globs. Parent toolchain currently declares minimatch 10; do not force major 11 into it."
+    }
+  ]
+}

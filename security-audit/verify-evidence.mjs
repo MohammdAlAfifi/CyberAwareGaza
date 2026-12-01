@@ -1,0 +1,19 @@
+import fs from 'node:fs/promises';
+import { parseEnv } from 'node:util';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+const root='security-audit';const evidence=`${root}/evidence`;
+const environment=parseEnv(await fs.readFile('.env.local','utf8'));
+const known=Object.entries(environment).filter(([k,v])=>/DATABASE_URL|SECRET|TOKEN|PASSWORD|KEY/.test(k)&&v.length>=8).map(([,v])=>v);
+for(const [k,v]of Object.entries(environment))if(/DATABASE_URL/.test(k))known.push(decodeURIComponent(new URL(v).password));
+const server=await fs.readFile(`${evidence}/local-server.log`,'utf8').catch(()=>null);
+if(server!==null){let sanitized=server;for(const value of known)if(value.length>=8)sanitized=sanitized.split(value).join('[REDACTED]');sanitized=sanitized.replace(/(cag_session=)[^;\s"']+/g,'$1[REDACTED]').replace(/\$argon2(?:id|i|d)\$[^\s"']+/g,'[REDACTED_HASH]');await fs.writeFile(`${evidence}/local-server.txt`,sanitized);await fs.unlink(`${evidence}/local-server.log`);}
+const files=await fs.readdir(evidence);const problems=[];const hashes=[];
+for(const file of files){if(['evidence-manifest.json','verification.json'].includes(file))continue;const bytes=await fs.readFile(`${evidence}/${file}`);if(/\.(json|txt|md)$/.test(file)){const text=bytes.toString('utf8');for(const [index,value]of known.entries())if(value.length>=8&&text.includes(value))problems.push({file,kind:'known-credential-match',credentialIndex:index});if(/postgres(?:ql)?:\/\/[^\s"']+:[^\s"']+@/.test(text))problems.push({file,kind:'database-credential-url'});if(/\$argon2(?:id|i|d)\$v=\d+\$m=\d+[^\s"']*\$[A-Za-z0-9+/]{8,}/.test(text))problems.push({file,kind:'password-hash'});}
+  hashes.push({file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});}
+const ledger=JSON.parse(await fs.readFile(`${evidence}/checks.json`,'utf8'));assert.equal(ledger.checks.length,46);assert.equal(ledger.executed,ledger.baseline.pass+ledger.baseline.fail);assert.equal(new Set(ledger.checks.map(c=>c.id)).size,46);assert(ledger.checks.every(c=>['PASS','FAIL','BLOCKED','SKIPPED','NOT APPLICABLE'].includes(c.status)));
+for(const check of ledger.checks)for(const ref of check.evidence)try{await fs.access(`${evidence}/${ref}`);}catch{problems.push({id:check.id,missingEvidence:ref});}
+for(const report of ['test-matrix.md','findings.md','THESIS_SECURITY_SUMMARY.md','README.md']){const text=await fs.readFile(`${root}/${report}`,'utf8');for(const value of known)if(value.length>=8&&text.includes(value))problems.push({file:report,kind:'known-credential-match'});for(const m of text.matchAll(/\]\(([^)]+)\)/g)){if(/^https?:/.test(m[1]))continue;try{await fs.access(new URL(m[1],new URL(`../${root}/${report}`,import.meta.url)));}catch{problems.push({file:report,brokenLink:m[1]});}}}
+const summary=await fs.readFile(`${root}/THESIS_SECURITY_SUMMARY.md`,'utf8');const cleanup=JSON.parse((await fs.readFile(`${evidence}/cleanup.json`,'utf8')).replace(/^\uFEFF/,''));assert.equal(cleanup.postgresExitCode,0);assert.equal(cleanup.appExitCode,0);assert.equal(cleanup.testCredentialsRemoved,true);assert.equal(cleanup.remainingListeners.length,0);
+const result={timestamp:new Date().toISOString(),command:'node security-audit/verify-evidence.mjs',matrixChecks:ledger.checks.length,baseline:ledger.baseline,postFixHttpGroups:ledger.retests,summaryWords:summary.split(/\s+/).length,evidenceFilesChecked:hashes.length,problems,credentialCheck:'Exact configured secret/database-password matching plus credential-URL/hash patterns; binary exports are synthetic and were separately inspected in file-tests.json',cleanupVerified:true};
+await fs.writeFile(`${evidence}/verification.json`,JSON.stringify(result,null,2));await fs.writeFile(`${evidence}/evidence-manifest.json`,JSON.stringify({timestamp:new Date().toISOString(),algorithm:'SHA-256',files:hashes},null,2));console.log(result);assert.equal(problems.length,0);

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-09T21:11:50.832Z",
+  "originalSpecsUnchanged": true,
+  "changes": [
+    {
+      "file": "phase2-visual.spec.ts",
+      "purpose": "Unified Arabic login heading matches current source; keyboard/reduced-motion checks unchanged."
+    },
+    {
+      "file": "phase3-auth.spec.ts",
+      "purpose": "Dashboard fixture uses current approved rubric and a consistent synthetic low-risk score; unified admin denial URL matches current guards. No research scoring changed."
+    },
+    {
+      "file": "phase6-admin.spec.ts",
+      "purpose": "Scope the success assertion to a visible matching status when both banner and form status are present."
+    },
+    {
+      "file": "phase7-analytics.spec.ts",
+      "purpose": "Imported synthetic assessment has a real synthetic batch and source record provenance required by Phase 8; cleanup includes that batch."
+    }
+  ]
+}

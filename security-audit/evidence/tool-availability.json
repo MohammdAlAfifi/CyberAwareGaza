@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-07T19:28:59.6366165Z",
+  "git": "git version 2.35.1.windows.2",
+  "pnpm": "11.19.0",
+  "node": "v24.21.0",
+  "tools": {
+    "gitleaks": false,
+    "curl.exe": true,
+    "docker": false,
+    "zap": false,
+    "java": true,
+    "python": true,
+    "psql": false,
+    "semgrep": false
+  }
+}

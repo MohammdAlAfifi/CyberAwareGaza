@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';
+import { createWriteStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { Readable } from 'node:stream';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { createHash } from 'node:crypto';
+const exec=promisify(execFile),dir=process.cwd()+'/tmp/pg-backup-tools';await fs.mkdir(dir,{recursive:true});
+const url='https://get.enterprisedb.com/postgresql/postgresql-18.6-1-windows-x64-binaries.zip';
+const res=await fetch(url,{signal:AbortSignal.timeout(600000)});if(!res.ok)throw Error(`EDB download HTTP ${res.status}`);
+await pipeline(Readable.fromWeb(res.body),createWriteStream(dir+'/postgresql.zip',{flags:'wx'}));
+const sha=createHash('sha256');for await(const b of (await import('node:fs')).createReadStream(dir+'/postgresql.zip'))sha.update(b);
+await exec('C:/Program Files/7-Zip/7z.exe',['x',dir+'/postgresql.zip','pgsql/bin/*',`-o${dir}`,'-y'],{maxBuffer:1024*1024});
+const version=(await exec(dir+'/pgsql/bin/pg_dump.exe',['--version'])).stdout.trim();
+await fs.writeFile('security-remediation/20261109/backup-tools.json',JSON.stringify({timestamp:new Date().toISOString(),source:url,downloadSha256:sha.digest('hex'),version,archiveBytes:(await fs.stat(dir+'/postgresql.zip')).size},null,2));console.log({version});

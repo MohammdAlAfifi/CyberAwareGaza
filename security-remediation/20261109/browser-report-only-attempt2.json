@@ -1,0 +1,144 @@
+{
+  "timestamp": "2026-11-09T20:48:28.818Z",
+  "mode": "report-only",
+  "environment": "Isolated Next production build, real synthetic database, no mocked persistence",
+  "browser": "153.0.8010.12",
+  "checks": [
+    {
+      "name": "English/Arabic assets, fonts, RTL and root locale redirect",
+      "status": "PASS",
+      "observed": "Both language pages and saved-locale root redirect verified"
+    },
+    {
+      "name": "Real signup hydration, secure session and persistent account",
+      "status": "PASS",
+      "observed": "Browser form stored a real synthetic account; secure cookie and Arabic dashboard verified"
+    },
+    {
+      "name": "Real assessment writes, result/history and feedback UI persistence",
+      "status": "FAIL",
+      "error": "Unexpected CSP violations on /ar/assessment/completed/60d6eb0d-062f-4a1c-9878-74e480e8e28c\n\n1 !== 0\n"
+    },
+    {
+      "name": "Admin views, charts and browser downloads",
+      "status": "PASS",
+      "observed": "7 admin views, style attributes/charts, CSV/XLSX/PDF browser downloads"
+    },
+    {
+      "name": "Fresh nonce overrides forged request header and blocks untrusted script in enforcement",
+      "status": "PASS",
+      "observed": {
+        "executed": 1,
+        "events": [],
+        "reportOnlyEventLimitation": "Chromium did not deliver an event for the synthetic script probe; report-only execution verified. Enforcement blocking tested separately."
+      }
+    }
+  ],
+  "pageObservations": [
+    {
+      "route": "/en",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/signup",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/home",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/assessment",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/admin/participants",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin/assessments",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/admin/scenario-analytics",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin/feedbacks",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/ar/admin/import-export",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    },
+    {
+      "route": "/en/admin/settings",
+      "status": 200,
+      "inlineScripts": 2,
+      "violations": 0,
+      "cacheControl": "private, no-store",
+      "nonceUnique": true
+    }
+  ],
+  "unexpectedViolations": [
+    {
+      "route": "/ar/assessment/completed/60d6eb0d-062f-4a1c-9878-74e480e8e28c",
+      "directive": "script-src",
+      "blocked": "eval",
+      "disposition": "report"
+    }
+  ],
+  "pageErrors": []
+}

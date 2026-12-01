@@ -1,0 +1,59 @@
+{
+  "policy": "Three sequential public HEAD requests to the audit-recorded production URL; no cookies, request bodies, login or research mutations. Hosting deployment/commit provenance not independently verified.",
+  "observations": [
+    {
+      "timestamp": "2026-11-09T21:30:03.939Z",
+      "method": "HEAD",
+      "url": "https://cyberawaregaza.vercel.app/en",
+      "status": 200,
+      "tls": {
+        "authorized": true,
+        "protocol": "TLSv1.3"
+      },
+      "headers": {
+        "content-security-policy": null,
+        "content-security-policy-report-only": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "timestamp": "2026-11-09T21:30:05.361Z",
+      "method": "HEAD",
+      "url": "https://cyberawaregaza.vercel.app/ar",
+      "status": 200,
+      "tls": {
+        "authorized": true,
+        "protocol": "TLSv1.3"
+      },
+      "headers": {
+        "content-security-policy": null,
+        "content-security-policy-report-only": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "timestamp": "2026-11-09T21:30:05.718Z",
+      "method": "HEAD",
+      "url": "https://cyberawaregaza.vercel.app/en/login",
+      "status": 200,
+      "tls": {
+        "authorized": true,
+        "protocol": "TLSv1.3"
+      },
+      "headers": {
+        "content-security-policy": null,
+        "content-security-policy-report-only": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff"
+      }
+    }
+  ]
+}

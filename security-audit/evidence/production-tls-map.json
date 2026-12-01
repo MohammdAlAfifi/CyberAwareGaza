@@ -1,0 +1,58 @@
+{
+  "command": "node security-audit/production-head.mjs",
+  "policy": "Two public HEADs only; no sessions or response bodies. A prior HEAD pair is recorded in supplemental.json; its expected 404 was overly narrow because 403 is also denial.",
+  "observations": [
+    {
+      "timestamp": "2026-11-07T19:29:39.524Z",
+      "route": "/en",
+      "status": 200,
+      "headers": {
+        "age": "0",
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "date": "Sat, 07 Nov 2026 19:29:43 GMT",
+        "link": "</>; rel=preconnect; crossorigin=\"\"",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-matched-path": "/[locale]",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "fra1::iad1::8vlpg-1794079783157-b53291856fb1"
+      },
+      "tls": {
+        "authorized": true,
+        "protocol": "TLSv1.3",
+        "validTo": "Jan 29 11:46:09 2027 GMT"
+      }
+    },
+    {
+      "timestamp": "2026-11-07T19:29:40.030Z",
+      "route": "/_next/static/immutable/chunks/0lpavtd6nnppy.js.map",
+      "status": 403,
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "text/plain",
+        "cross-origin-opener-policy": "same-origin",
+        "date": "Sat, 07 Nov 2026 19:29:43 GMT",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-matched-path": "/_next/static/immutable/chunks/0lpavtd6nnppy.js.map",
+        "x-robots-tag": "noindex",
+        "x-vercel-id": "fra1::r799w-1794079783541-87f89b0bafad"
+      },
+      "tls": {
+        "authorized": true,
+        "protocol": "TLSv1.3"
+      }
+    }
+  ]
+}

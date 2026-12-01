@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-11-09T22:02:28.030Z",
+  "head": "f28cc1dcb3af60ca356deaf76367479b9c0e5f4b",
+  "baseline": "f28cc1dcb3af60ca356deaf76367479b9c0e5f4b",
+  "preservedFiles": [
+    "src/auth/http.ts",
+    "src/auth/http.test.ts"
+  ],
+  "originalAuditFiles": 65,
+  "changedOriginalEvidence": [],
+  "secretLeaks": [],
+  "backupArtifacts": [
+    {
+      "name": "application.pgdump.enc",
+      "bytes": 173204,
+      "sha256": "40e1f1cded10ce741f9427a2c8f107499fcf78caf08456faeada763b7ae2d525"
+    },
+    {
+      "name": "snapshot-and-role-metadata.json.enc",
+      "bytes": 123417,
+      "sha256": "6d31d3368382c2b7e7791c715a556b1a2e71584dbc7bf0390191fde057ef59a8"
+    }
+  ],
+  "rootRedirectMovedWithoutContentChange": true,
+  "acls": {
+    "backup": "D:/CyberGaza_Backups NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\n                     WIBBY\\OMEN:(OI)(CI)(F)\n\nSuccessfully processed 1 files; Failed processing 0 files\r\n",
+    "recoveryDirectory": "C:/Users/OMEN/AppData/Local/CyberGazaRecovery NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\n                                              WIBBY\\OMEN:(OI)(CI)(F)\n\nSuccessfully processed 1 files; Failed processing 0 files\r\n"
+  },
+  "restoreEncryption": {
+    "Files": 7949,
+    "UnencryptedEmpty": 1285,
+    "UnencryptedNonEmpty": 0,
+    "UnencryptedBytes": 0
+  },
+  "gitDiffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "warning: LF will be replaced by CRLF in app/[locale]/layout.tsx.\nThe file will have its original line endings in your working directory\nwarning: LF will be replaced by CRLF in components/assessment-feedback.tsx.\nThe file will have its original line endings in your working directory\nwarning: LF will be replaced by CRLF in package.json.\nThe file will have its original line endings in your working directory\nwarning: LF will be replaced by CRLF in pnpm-lock.yaml.\nThe file will have its original line endings in your working directory\nwarning: LF will be replaced by CRLF in src/auth/http.ts.\nThe file will have its original line endings in your working directory\nwarning: LF will be replaced by CRLF in src/db/index.ts.\nThe file will have its original line endings in your working directory\nwarning: LF will be replaced by CRLF in src/feedback/validation.ts.\nThe file will have its original line endings in your working directory\n"
+  },
+  "gitStatus": " M app/[locale]/layout.tsx\n D app/page.tsx\n M components/assessment-feedback.tsx\n M package.json\n M pnpm-lock.yaml\n M src/auth/http.ts\n M src/db/index.ts\n M src/feedback/validation.ts\n?? app/(entry)/\n?? proxy.ts\n?? security-audit.7z\n?? security-audit/\n?? security-remediation/\n?? src/auth/http-boundary.test.ts\n?? src/auth/http.test.ts\n?? src/feedback/constants.ts\n?? src/security/\n",
+  "originalArchiveSha256": "407357bde2fc4d930c0087d51534ae0cc0450f7138c2d294626789b790c49c11",
+  "status": "PASS"
+}

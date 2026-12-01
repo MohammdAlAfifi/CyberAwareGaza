@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-07T19:25:24.883Z",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "--config=security-audit/playwright.config.ts"
+  ],
+  "exitCode": 0,
+  "stdout": "\nRunning 17 tests using 1 worker\n\n\n\n[1/17] e2e\\admin-feedback.spec.ts:218:7 › en: rating distributions, real shared shell, mobile and desktop\n[2/17] e2e\\admin-feedback.spec.ts:263:7 › en: empty and database-error states remain distinct\n[3/17] e2e\\admin-feedback.spec.ts:281:7 › en: dashboard card, existing metric values, and navigation\n[4/17] e2e\\admin-feedback.spec.ts:218:7 › ar: rating distributions, real shared shell, mobile and desktop\n[5/17] e2e\\admin-feedback.spec.ts:263:7 › ar: empty and database-error states remain distinct\n[6/17] e2e\\admin-feedback.spec.ts:281:7 › ar: dashboard card, existing metric values, and navigation\n[7/17] e2e\\admin-feedback.spec.ts:338:5 › the real feedback route redirects a sessionless request to login\n[8/17] e2e\\assessment-feedback.spec.ts:122:7 › en: desktop and mobile layout, scale, and RTL\n[9/17] e2e\\assessment-feedback.spec.ts:159:7 › en: Skip and existing Return work with a completely empty survey\n[10/17] e2e\\assessment-feedback.spec.ts:179:7 › en: validation, save failure, retained answers, retry, and refresh success\n[11/17] e2e\\assessment-feedback.spec.ts:250:7 › en: in-flight clicks cannot create duplicate requests and Skip stays usable\n[12/17] e2e\\assessment-feedback.spec.ts:122:7 › ar: desktop and mobile layout, scale, and RTL\n[13/17] e2e\\assessment-feedback.spec.ts:159:7 › ar: Skip and existing Return work with a completely empty survey\n[14/17] e2e\\assessment-feedback.spec.ts:179:7 › ar: validation, save failure, retained answers, retry, and refresh success\n[15/17] e2e\\assessment-feedback.spec.ts:250:7 › ar: in-flight clicks cannot create duplicate requests and Skip stays usable\n[16/17] e2e\\foundation.spec.ts:3:5 › English landing route exposes the product shell\n[17/17] e2e\\foundation.spec.ts:34:5 › Arabic landing route sets the RTL document boundary\n  17 passed (46.3s)\n",
+  "stderr": "(node:6392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

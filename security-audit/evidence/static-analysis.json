@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-11-07T19:10:31.952Z",
+  "command": "node security-audit/run.mjs static",
+  "scope": "git-tracked text files; custom location-only pattern inventory, not Semgrep; current tree only, not full Git history",
+  "filesConsidered": 244,
+  "findings": [
+    {
+      "rule": "json-body",
+      "file": "app/api/admin/imports/confirm/route.ts",
+      "line": 18
+    },
+    {
+      "rule": "json-body",
+      "file": "app/api/admin/imports/preview/route.ts",
+      "line": 17
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/admin-password-form.tsx",
+      "line": 30
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/anonymous-entry.tsx",
+      "line": 18
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/assessment-feedback.tsx",
+      "line": 50
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/assessment-flow.tsx",
+      "line": 58
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/assessment-flow.tsx",
+      "line": 105
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/assessment-flow.tsx",
+      "line": 145
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/auth-card.tsx",
+      "line": 43
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/delete-participant-button.tsx",
+      "line": 66
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "components/logout-button.tsx",
+      "line": 24
+    },
+    {
+      "rule": "outbound-fetch",
+      "file": "e2e/phase4-assessment.spec.ts",
+      "line": 547
+    },
+    {
+      "rule": "json-body",
+      "file": "src/auth/http.ts",
+      "line": 21
+    }
+  ],
+  "secretCandidates": [
+    {
+      "file": "src/db/pool-config.test.ts",
+      "line": 8,
+      "type": "database-url",
+      "placeholder": true
+    },
+    {
+      "file": "src/db/pool-config.test.ts",
+      "line": 18,
+      "type": "database-url",
+      "placeholder": true
+    },
+    {
+      "file": "src/db/pool-config.test.ts",
+      "line": 33,
+      "type": "database-url",
+      "placeholder": true
+    },
+    {
+      "file": "src/db/pool-config.test.ts",
+      "line": 41,
+      "type": "database-url",
+      "placeholder": true
+    }
+  ],
+  "limitation": "Pattern matches need manual review; absence does not establish absence of vulnerabilities."
+}

@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-11-09T20:58:18.416Z",
+  "disposition": "MITIGATED, NOT ELIMINATED",
+  "observations": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "ok": true,
+      "sessionCookieIssued": true,
+      "apiLocation": null,
+      "dashboardStatus": 200,
+      "dashboardLocation": null
+    },
+    {
+      "attempt": 2,
+      "status": 409,
+      "code": "signup_unavailable",
+      "ok": false,
+      "sessionCookieIssued": false,
+      "apiLocation": null,
+      "dashboardStatus": 307,
+      "dashboardLocation": "/en/login"
+    },
+    {
+      "attempt": 3,
+      "status": 409,
+      "code": "signup_unavailable",
+      "ok": false,
+      "sessionCookieIssued": false,
+      "apiLocation": null,
+      "dashboardStatus": 307,
+      "dashboardLocation": "/en/login"
+    },
+    {
+      "attempt": 4,
+      "status": 409,
+      "code": "signup_unavailable",
+      "ok": false,
+      "sessionCookieIssued": false,
+      "apiLocation": null,
+      "dashboardStatus": 307,
+      "dashboardLocation": "/en/login"
+    },
+    {
+      "attempt": 5,
+      "status": 409,
+      "code": "signup_unavailable",
+      "ok": false,
+      "sessionCookieIssued": false,
+      "apiLocation": null,
+      "dashboardStatus": 307,
+      "dashboardLocation": "/en/login"
+    },
+    {
+      "attempt": 6,
+      "status": 429,
+      "code": "rate_limited",
+      "ok": false,
+      "sessionCookieIssued": false,
+      "apiLocation": null,
+      "dashboardStatus": 307,
+      "dashboardLocation": "/en/login"
+    }
+  ],
+  "rateLimit": "5 signup attempts per client address per 15 minutes, backed by PostgreSQL; trusted hosting proxy must overwrite forwarded client address. Distributed clients remain a limitation.",
+  "remainingRisk": "Success sets an authenticated cookie and grants dashboard access; existing username does neither. Status/wording normalization alone cannot hide this.",
+  "workflowProposal": "Smallest structural change: assign a server-generated unpredictable unique login identifier at signup (retain display name), show it as the new login credential, and preserve immediate sign-in. Remove claimant-selected unique-username lookup from public registration. Existing username logins and historical records remain supported. Requires bilingual registration/login copy and recovery/usability decision; not implemented without workflow review."
+}

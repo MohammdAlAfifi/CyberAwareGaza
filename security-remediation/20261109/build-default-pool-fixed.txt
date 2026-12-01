@@ -1,0 +1,63 @@
+▲ Next.js 16.4.1 (Turbopack)
+✓ Running next.config.ts took 36ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.5s
+  Running TypeScript ...
+  Finished TypeScript in 7.7s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/50) ...
+  Generating static pages using 11 workers (12/50) 
+  Generating static pages using 11 workers (24/50) 
+  Generating static pages using 11 workers (37/50) 
+✓ Generating static pages using 11 workers (50/50) in 496ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/admin
+├ ƒ /[locale]/admin/assessments
+├ ƒ /[locale]/admin/assessments/[attemptId]
+├ ƒ /[locale]/admin/feedbacks
+├ ƒ /[locale]/admin/import-export
+├ ƒ /[locale]/admin/login
+├ ƒ /[locale]/admin/participants
+├ ƒ /[locale]/admin/participants/[participantId]
+├ ƒ /[locale]/admin/scenario-analytics
+├ ƒ /[locale]/admin/scenario-analytics/[scenarioKey]
+├ ƒ /[locale]/admin/settings
+├ ƒ /[locale]/anonymous
+├ ƒ /[locale]/assessment
+├ ƒ /[locale]/assessment/completed/[attemptId]
+├ ƒ /[locale]/assessment/preview
+├ ƒ /[locale]/home
+├ ƒ /[locale]/login
+├ ƒ /[locale]/results/[attemptId]
+├ ƒ /[locale]/results/preview
+├ ƒ /[locale]/signup
+├ ƒ /[locale]/start
+├ ƒ /api/admin/exports/[kind]
+├ ƒ /api/admin/imports/[batchId]/diagnostics
+├ ƒ /api/admin/imports/confirm
+├ ƒ /api/admin/imports/preview
+├ ƒ /api/admin/participants/[participantId]
+├ ƒ /api/assessment/consent
+├ ƒ /api/assessment/feedback
+├ ƒ /api/assessment/progress
+├ ƒ /api/assessment/submit
+├ ƒ /api/auth/admin-login
+├ ƒ /api/auth/admin-password
+├ ƒ /api/auth/anonymous
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/signup
+└ ƒ /api/participants/[publicCode]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

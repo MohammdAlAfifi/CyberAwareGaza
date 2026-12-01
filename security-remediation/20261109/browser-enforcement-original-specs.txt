@@ -1,0 +1,173 @@
+
+Running 38 tests using 1 worker
+
+(node:18472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:218:7 › en: rating distributions, real shared shell, mobile and desktop
+[2/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:263:7 › en: empty and database-error states remain distinct
+[3/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:281:7 › en: dashboard card, existing metric values, and navigation
+[4/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:218:7 › ar: rating distributions, real shared shell, mobile and desktop
+[5/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:263:7 › ar: empty and database-error states remain distinct
+[6/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:281:7 › ar: dashboard card, existing metric values, and navigation
+[7/38] tmp\remediation-20261109b\e2e\admin-feedback.spec.ts:338:5 › the real feedback route redirects a sessionless request to login
+[8/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:122:7 › en: desktop and mobile layout, scale, and RTL
+[9/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:159:7 › en: Skip and existing Return work with a completely empty survey
+[10/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:179:7 › en: validation, save failure, retained answers, retry, and refresh success
+[11/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:250:7 › en: in-flight clicks cannot create duplicate requests and Skip stays usable
+[12/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:122:7 › ar: desktop and mobile layout, scale, and RTL
+[13/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:159:7 › ar: Skip and existing Return work with a completely empty survey
+[14/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:179:7 › ar: validation, save failure, retained answers, retry, and refresh success
+[15/38] tmp\remediation-20261109b\e2e\assessment-feedback.spec.ts:250:7 › ar: in-flight clicks cannot create duplicate requests and Skip stays usable
+[16/38] tmp\remediation-20261109b\e2e\foundation.spec.ts:3:5 › English landing route exposes the product shell
+[17/38] tmp\remediation-20261109b\e2e\foundation.spec.ts:34:5 › Arabic landing route sets the RTL document boundary
+[18/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:18:9 › en visual shells at desktop width
+[19/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:18:9 › ar visual shells at desktop width
+[20/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:18:9 › en visual shells at phone width
+[21/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:18:9 › ar visual shells at phone width
+[22/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:49:5 › language switch preserves route and state for the session
+[23/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:74:5 › keyboard focus, mobile navigation, and reduced motion are usable
+  1) tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:74:5 › keyboard focus, mobile navigation, and reduced motion are usable 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'دخول مسؤول النظام' })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'دخول مسؤول النظام' }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: 'دخول مسؤول النظام' })
+
+
+      85 |   await expect(
+      86 |     page.getByRole("heading", { name: "دخول مسؤول النظام" }),
+    > 87 |   ).toBeVisible();
+         |     ^
+      88 |
+      89 |   await page.emulateMedia({ reducedMotion: "reduce" });
+      90 |   await page.goto("/ar/results/preview?state=loading");
+        at D:\CyberGaza\tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:87:5
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase2-visual-keyboard-foc-c61f0-d-reduced-motion-are-usable\error-context.md
+
+
+(node:15296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[24/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:97:5 › loading, empty, and error states remain explicitly labelled
+[25/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:114:5 › forms, safety modal, and state controls expose accessible names
+[26/38] tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:189:5 › Arabic desktop header mirrors without overlap
+[27/38] tmp\remediation-20261109b\e2e\phase3-auth.spec.ts:233:5 › registered signup, rotation, returning login, ownership, and role isolation
+  2) tmp\remediation-20261109b\e2e\phase3-auth.spec.ts:233:5 › registered signup, rotation, returning login, ownership, and role isolation 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.identity-list > div').filter({ has: getByText('حالة التقييم', { exact: true }) }).locator('dd')
+    Expected: "مكتمل"
+    Received: "لم يبدأ"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.identity-list > div').filter({ has: getByText('حالة التقييم', { exact: true }) }).locator('dd') with timeout 15000ms
+      - waiting for locator('.identity-list > div').filter({ has: getByText('حالة التقييم', { exact: true }) }).locator('dd')
+        33 × locator resolved to <dd class="assessment-status assessment-status--not_started">لم يبدأ</dd>
+           - unexpected value "لم يبدأ"
+
+
+      332 |   await completeAttempt(attemptB);
+      333 |   await pageB.reload();
+    > 334 |   await expect(summaryValue(pageB, "حالة التقييم")).toHaveText("مكتمل");
+          |                                                     ^
+      335 |   await expect(summaryValue(pageB, "معدل الأمان")).toHaveText("مخاطر منخفضة");
+      336 |   await expect(summaryValue(pageB, "معدل الأمان")).toHaveClass(/--low/);
+      337 |   await expect(summaryValue(pageB, "معدل الأمان")).toHaveCSS(
+        at D:\CyberGaza\tmp\remediation-20261109b\e2e\phase3-auth.spec.ts:334:53
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase3-auth-registered-sig-0dd34-wnership-and-role-isolation\error-context.md
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase3-auth-registered-sig-0dd34-wnership-and-role-isolation\error-context.md
+
+
+[28/38] tmp\remediation-20261109b\e2e\phase3-auth.spec.ts:404:5 › anonymous access is isolated, revocable, and expires server-side
+[29/38] tmp\remediation-20261109b\e2e\phase3-auth.spec.ts:502:5 › private admin credentials cross only the admin boundary
+(node:19644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[30/38] tmp\remediation-20261109b\e2e\phase4-assessment.spec.ts:234:5 › registered participant resumes answers and keeps scenario through language changes
+[31/38] tmp\remediation-20261109b\e2e\phase4-assessment.spec.ts:583:5 › anonymous participant who declines cannot start an attempt
+[32/38] tmp\remediation-20261109b\e2e\phase4-assessment.spec.ts:620:5 › anonymous results require the owning active anonymous session
+[33/38] tmp\remediation-20261109b\e2e\phase6-admin.spec.ts:235:5 › enforces bootstrap rotation, role boundaries, records, filters, details, and RTL mobile layout
+  3) tmp\remediation-20261109b\e2e\phase6-admin.spec.ts:235:5 › enforces bootstrap rotation, role boundaries, records, filters, details, and RTL mobile layout 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Password changed. Your administrator session was rotated.')
+    Expected: visible
+    Error: strict mode violation: getByText('Password changed. Your administrator session was rotated.') resolved to 2 elements:
+        1) <p role="status" class="admin-success">Password changed. Your administrator session was …</p> aka getByText('Password changed. Your').first()
+        2) <p role="status" class="form-status form-success">Password changed. Your administrator session was …</p> aka locator('form').getByText('Password changed. Your')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Password changed. Your administrator session was rotated.') with timeout 15000ms
+      - waiting for getByText('Password changed. Your administrator session was rotated.')
+
+
+      280 |   await expect(
+      281 |     page.getByText("Password changed. Your administrator session was rotated."),
+    > 282 |   ).toBeVisible();
+          |     ^
+      283 |   await verifyAdminLogoNavigation(page, "en", false);
+      284 |   await page.goto(`/en/admin/participants?q=${participantUsername}`);
+      285 |   const row = page.locator("tbody tr").filter({ hasText: participantUsername });
+        at D:\CyberGaza\tmp\remediation-20261109b\e2e\phase6-admin.spec.ts:282:5
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase6-admin-enforces-boot-48209-tails-and-RTL-mobile-layout\error-context.md
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase6-admin-enforces-boot-48209-tails-and-RTL-mobile-layout\error-context.md
+
+
+[34/38] tmp\remediation-20261109b\e2e\phase6-admin.spec.ts:330:5 › participant deletion dialog is accessible and responsive in both languages
+[35/38] tmp\remediation-20261109b\e2e\phase6-admin.spec.ts:423:5 › deletes only a selected test participant and related records
+(node:20248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[36/38] tmp\remediation-20261109b\e2e\phase7-analytics.spec.ts:306:5 › protects analytics and reports consented source-aware metrics and scenarios
+  4) tmp\remediation-20261109b\e2e\phase7-analytics.spec.ts:306:5 › protects analytics and reports consented source-aware metrics and scenarios 
+
+    error: new row for relation "assessment_attempts" violates check constraint "attempts_import_shape_check"
+
+      118 | }) {
+      119 |   const score = calculateAssessmentScore(answers);
+    > 120 |   const attempt = await pool!.query(
+          |                   ^
+      121 |     `insert into assessment_attempts
+      122 |        (participant_id,status,source,source_submission_key,content_version_id,rubric_version_id,total_score,score_percentage,risk,completed_at)
+      123 |      values ($1,'completed',$2,$3,$4,$5,$6,$7,$8,now()) returning id`,
+        at D:\CyberGaza\node_modules\.pnpm\pg-pool@3.14.0_pg@8.23.0\node_modules\pg-pool\index.js:45:11
+        at insertCompletedAttempt (D:\CyberGaza\tmp\remediation-20261109b\e2e\phase7-analytics.spec.ts:120:19)
+        at D:\CyberGaza\tmp\remediation-20261109b\e2e\phase7-analytics.spec.ts:239:24
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase7-analytics-protects--eaa5a-aware-metrics-and-scenarios\error-context.md
+
+    Error Context: tmp\remediation-20261109b\browser-artifacts\phase7-analytics-protects--eaa5a-aware-metrics-and-scenarios\error-context.md
+
+
+(node:6972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[37/38] tmp\remediation-20261109b\e2e\ui-removals.spec.ts:6:5 › mobile landing menu omits participant access in both locales
+[38/38] tmp\remediation-20261109b\e2e\ui-removals.spec.ts:49:5 › anonymous session omits protected assessment content responsively
+  4 failed
+    tmp\remediation-20261109b\e2e\phase2-visual.spec.ts:74:5 › keyboard focus, mobile navigation, and reduced motion are usable 
+    tmp\remediation-20261109b\e2e\phase3-auth.spec.ts:233:5 › registered signup, rotation, returning login, ownership, and role isolation 
+    tmp\remediation-20261109b\e2e\phase6-admin.spec.ts:235:5 › enforces bootstrap rotation, role boundaries, records, filters, details, and RTL mobile layout 
+    tmp\remediation-20261109b\e2e\phase7-analytics.spec.ts:306:5 › protects analytics and reports consented source-aware metrics and scenarios 
+  4 did not run
+  30 passed (1.2m)
