@@ -1,6 +1,31 @@
 # CyberAwareGaza
 
-Production-oriented foundation for a bilingual cybersecurity awareness and risk-evaluation platform for academic institutions in Gaza.
+A bilingual cybersecurity awareness and risk-evaluation platform for academic institutions in Gaza.
+
+**Live site:** https://cyberawaregaza.vercel.app
+
+## About
+
+CyberAwareGaza helps participants assess their cybersecurity awareness through guided scenarios in Arabic and English, then produces scored results that administrators can review in aggregate. It was built as a practical full-stack project with a focus on bilingual RTL/LTR experience, role-separated access, and careful handling of assessment data.
+
+## Features
+
+- Bilingual Arabic/English participant and administrator experiences
+- Eight-scenario cybersecurity awareness assessment
+- Persisted scoring traces and bounded administration records
+- Private, role-separated sessions for participants and administrators
+- PostgreSQL-backed data layer with migrations and seed tooling
+- Automated unit, integration, and end-to-end tests
+
+## Tech stack
+
+- **Frontend:** Next.js, React, TypeScript
+- **Backend:** Next.js server runtime, Drizzle ORM
+- **Database:** PostgreSQL (Supabase)
+- **Testing:** Vitest, Playwright
+- **Tooling:** pnpm, ESLint, Prettier
+
+## Development
 
 ## Current status
 
